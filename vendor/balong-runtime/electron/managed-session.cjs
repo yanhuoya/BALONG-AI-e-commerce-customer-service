@@ -91,7 +91,9 @@ function createManagedSession(options = {}) {
   const now = () => Math.floor((options.now || Date.now)() / 1000);
   const schedule = options.setTimeout || setTimeout;
   const unschedule = options.clearTimeout || clearTimeout;
-  let state = { status: 'signed_out', account: null, expiresAt: null, login: null, message: null };
+  // loginIssue 只描述「最近一次登录尝试为什么没落到 signed_in」，供界面区分
+  // 「账号已登录但服务端账号未就绪」和「还没登录」，不参与任何凭据判断。
+  let state = { status: 'signed_out', account: null, expiresAt: null, login: null, message: null, loginIssue: null };
   let credential = null, access = null, device = null, timer = null, epoch = 0, disposed = false, flight = null;
   const controllers = new Set();
   const snapshot = () => structuredClone(state);
@@ -133,7 +135,7 @@ function createManagedSession(options = {}) {
     stop(); credential = null;
     let message = MESSAGES[code];
     try { remove(); } catch { message = MESSAGES.storage_unavailable; }
-    publish({ status: code === 'account_disabled' ? 'disabled' : 'expired', account: null, expiresAt: null, login: null, message });
+    publish({ status: code === 'account_disabled' ? 'disabled' : 'expired', account: null, expiresAt: null, login: null, message, loginIssue: code });
   }
   function failure(e, expectedEpoch) {
     if (disposed || expectedEpoch !== epoch) return;
@@ -215,7 +217,7 @@ function createManagedSession(options = {}) {
     const m = await request('/me', { bearer: access.token }); check(e);
     if (credential.expiresAt <= now()) throw error('session_expired');
     const account = validateAccount(m);
-    publish({ status: 'signed_in', account, expiresAt: credential.expiresAt, login: null, message: null }); autoRefresh(e);
+    publish({ status: 'signed_in', account, expiresAt: credential.expiresAt, login: null, message: null, loginIssue: null }); autoRefresh(e);
     return snapshot();
   }
   async function rotate(e) {
@@ -256,7 +258,7 @@ function createManagedSession(options = {}) {
   async function beginLogin() {
     if (disposed) throw error('canceled'); encryption();
     stop(); credential = null; remove(); const e = epoch;
-    publish({ status: 'authorizing', account: null, expiresAt: null, login: null, message: null });
+    publish({ status: 'authorizing', account: null, expiresAt: null, login: null, message: null, loginIssue: null });
     try {
       const d = await request('/auth/device/authorize', { body: {} }); check(e);
       if (!text(d.device_code, 4096) || !text(d.user_code, 64) || !finite(d.expires_in) || d.expires_in < 1 || d.expires_in > 600 || !finite(d.interval) || d.interval < 1 || d.interval > 60) throw error('invalid_response');
@@ -271,7 +273,7 @@ function createManagedSession(options = {}) {
       if (typeof openExternal !== 'function') throw error('invalid_request');
       await openExternal(url.href); check(e);
       later(() => poll(e), device.interval * 1000); return snapshot();
-    } catch (err) { if (e === epoch && !disposed) { device = null; publish({ status: err.kind === 'offline' ? 'offline' : 'signed_out', login: null, message: err.message }); } throw err instanceof ManagedSessionError ? err : error('request_failed'); }
+    } catch (err) { if (e === epoch && !disposed) { device = null; publish({ status: err.kind === 'offline' ? 'offline' : 'signed_out', login: null, message: err.message, loginIssue: err.code }); } throw err instanceof ManagedSessionError ? err : error('request_failed'); }
   }
   async function poll(e) {
     if (e !== epoch || disposed || !device) return;
@@ -282,24 +284,36 @@ function createManagedSession(options = {}) {
       if (access.expiresAt <= now()) await refresh(); else await synchronize(e);
     } catch (err) {
       if (e !== epoch || disposed) return;
-      if (device && ['authorization_pending', 'slow_down', 'offline'].includes(err.code) && device.expiresAt > now()) {
+      // 巴龙托管在浏览器确认之前对轮询回 HTTP 400 + invalid_request（与未知设备码同码），
+      // 不是 RFC 8628 的 authorization_pending。设备码还没过期就说明仍在等用户确认，
+      // 不能当成登录失败结束轮询，否则用户确认完也换不到令牌、登录永远停在授权中。
+      const waiting = ['authorization_pending', 'slow_down', 'offline'].includes(err.code) ||
+        (err.code === 'invalid_request' && err.status === 400);
+      if (device && waiting && device.expiresAt > now()) {
         if (err.code === 'slow_down') device.interval += 5;
-        publish({ message: err.message }); later(() => poll(e), device.interval * 1000);
-      } else if (credential) { failure(err, e); }
-      else { device = null; publish({ status: 'signed_out', login: null, message: err.message }); }
+        const hint = err.code === 'invalid_request' ? MESSAGES.authorization_pending : err.message;
+        // 同一句提示不重复发布：每轮回调都会让主进程重发快照。
+        if (state.message !== hint) publish({ message: hint });
+        later(() => poll(e), device.interval * 1000);
+      } else if (credential) {
+        // 令牌已经换到手，之后的账号同步失败（无效响应、服务异常）也必须给出明确状态；
+        // 否则轮询静默结束，界面永远停在「等待浏览器确认」，用户以为登录没成功。
+        failure(err, e);
+        if (state.status === 'authorizing') publish({ status: 'offline', login: null, message: err.message, loginIssue: err.code });
+      } else { device = null; publish({ status: 'signed_out', login: null, message: err.message, loginIssue: err.code }); }
     }
   }
   async function cancelLogin() {
     if (!state.login && state.status !== 'authorizing') return snapshot();
     const code = device?.code; stop(); credential = null; remove();
-    publish({ status: 'signed_out', account: null, expiresAt: null, login: null, message: null });
+    publish({ status: 'signed_out', account: null, expiresAt: null, login: null, message: null, loginIssue: null });
     if (code && !disposed) void request('/auth/device/cancel', { body: { device_code: code } }).catch(() => {});
     return snapshot();
   }
   async function logout() {
     const token = access?.token; stop(); credential = null; let deletionError = null;
     try { remove(); } catch (err) { deletionError = err; }
-    publish({ status: 'signed_out', account: null, expiresAt: null, login: null, message: deletionError?.message || null });
+    publish({ status: 'signed_out', account: null, expiresAt: null, login: null, message: deletionError?.message || null, loginIssue: null });
     const e = epoch;
     if (token) try { await request('/auth/logout', { bearer: token, method: 'POST' }); } catch { if (e === epoch) publish({ message: '已退出本机登录；服务端撤销尚未确认。' }); }
     if (deletionError) throw deletionError;

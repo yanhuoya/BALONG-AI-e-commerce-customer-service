@@ -1,6 +1,7 @@
 巴龙AI电商客服（Balong AI E-commerce Customer Service）
 Copyright 2026 巴龙AI电商客服项目的各自权利人。各部分版权归其合法权利人所有。
 
+1. src/、electron/、scripts/、config/、tests/ 下的原创代码与 docs/ 下的项目文档，按根目录 LICENSE（Apache-2.0）提供。许可范围逐路径见 docs/legal/LICENSE_SCOPE.md。
 
 2. vendor/xianyu-bridge/：来源工程 kb-port 的 package.json 曾标注 UNLICENSED；来源权利人在 2026-11-17 确认该代码由其本人所有并授权公开分发。该历史标注保留在 PROVENANCE.md 中，不追认来源工程过去的许可状态。本维护副本按同目录 LICENSE 的 Apache-2.0 提供；bridge.js 字节未改动。
    来源与哈希：vendor/xianyu-bridge/PROVENANCE.md
@@ -8,14 +9,16 @@ Copyright 2026 巴龙AI电商客服项目的各自权利人。各部分版权归
 
 3. npm 依赖、随附字体、MCP SDK、测试夹具及其他第三方材料适用各自许可证或权利声明，详见 docs/legal/THIRD_PARTY_NOTICES.md 和实际依赖包随附的许可。平台名称、图标、商标和界面素材不因本仓库的软件许可而获得授权。
 
+4. 随包分发的 Electron / Chromium 运行时自带许可文件（LICENSE、LICENSES.chromium.html），分发时须原样保留。随安装包附带的 MCP SDK 许可文本位于 ai-interface/licenses/。
+
 权利边界
 ========
 
 - 根目录 Apache-2.0 不覆盖 server/、第三方依赖、第三方素材、商标，以及任何没有书面权利依据的外部贡献。
-- vendor/balong-runtime/ 自 2026-12-04 起按 Apache-2.0 提供；该目录内的第三方依赖与随附声明仍按各自条款处理。
+- vendor/balong-runtime/ 自 2026-12-04 起按 Apache-2.0 提供；该目录内的第三方依赖与随附声明仍按各自条款处理，来源与逐文件哈希见 vendor/balong-runtime/PROVENANCE.md 与 source-files.json。
 - 独立托管服务端中的 New API 派生代码按其上游许可证处理，该许可证要求的版权、许可、源码、安装信息及其他义务仍由其决定；本 NOTICE 的摘要不替代、不扩大也不减少这些义务。
 - 客户聊天记录、账号凭据、支付密钥、数据库和私有运行配置应与程序源码分离，公开仓库与交付包应排除这些资料；数据分离不替代任何许可证要求的源码或安装材料义务。
 - 本 NOTICE 不构成对 Apache-2.0 已授予权利的额外限制，也不构成法律合规认证。
 - 本次许可证变更不撤回此前版本中已经有效授予的许可，也不改变第三方权利。
 
-完整许可与范围见 LICENSE、docs/legal/LICENSE_SCOPE.md、docs/legal/LICENSING.md 和 docs/legal/THIRD_PARTY_NOTICES.md。
+完整许可与范围见 LICENSE、docs/legal/LICENSE_SCOPE.md、docs/legal/LICENSING.md、docs/legal/COMMERCIAL_LICENSE.md 和 docs/legal/THIRD_PARTY_NOTICES.md。

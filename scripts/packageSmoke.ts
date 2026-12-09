@@ -46,6 +46,9 @@ for (const required of [
 ]) {
   if (!members.includes(required)) throw new Error('Missing packaged file: ' + required)
 }
+// 软件内「开源许可」页面的数据源是构建期生成的懒加载 chunk；漏包时页面会空白，因此单独卡一道。
+if (!members.some((name) => /^\/dist\/assets\/licenses-[\w-]+\.js$/.test(name)))
+  throw new Error('Missing packaged license dataset chunk: dist/assets/licenses-*.js')
 // 混合许可交付必须保留各组件原文，不能只检查根 Apache 声明而漏掉运行时自身的许可文本（2026-12-04 起同为 Apache-2.0，但仍须与源字节一致）。
 for (const member of [
   'LICENSE',

@@ -74,7 +74,7 @@ jobs:
       - run: npm run typecheck
       - name: Full source and upstream checks
         if: needs.scope.outputs.tier == 'full'
-        run: npm run lint && npm run format:check && npm run check:vendor && npm run test:upstream
+        run: npm run lint && npm run format:check && npm run check:vendor && npm run check:licenses && npm run test:upstream
       - name: Restore selected suites
         if: needs.scope.outputs.tier == 'targeted'
         env:

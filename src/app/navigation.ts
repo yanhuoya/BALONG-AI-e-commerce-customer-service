@@ -9,6 +9,7 @@ import {
   ShopIntentPanel,
   ShopIntentLearnPanel,
 } from '@/modules/knowledge'
+import { OpenSourceLicensesPanel } from '@/modules/legal'
 
 /** 标题、面板和菜单共用此注册表；不再维护三份相互漂移的映射。 */
 export const boardRosterBoard = {
@@ -26,6 +27,7 @@ export const boardRosterBoard = {
   kb: { title: '尺码规格', component: ShopKbPanel },
   qc: { title: conversationRecordsName, component: KnowledgeManagerView },
   training: { title: 'AI训练场', component: KnowledgeManagerView },
+  licenses: { title: '开源许可', component: OpenSourceLicensesPanel },
 } satisfies Record<string, { title: string; component: Component }>
 
 export type BoardTokenKey = keyof typeof boardRosterBoard
@@ -51,4 +53,5 @@ export const navGroups: { label?: string; items: NavItem[] }[] = [
   { items: [item('home'), item('shops'), item('knowledge')] },
   { items: [item('media'), item('image')] },
   { label: '接待质量', items: [item('qc'), item('training')] },
+  { label: '关于', items: [item('licenses')] },
 ]

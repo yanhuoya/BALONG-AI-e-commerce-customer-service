@@ -141,7 +141,8 @@
     {
       "path": "desk-v1/src/shared/adapter-contract.md",
       "upstreamGitBlob": "0470d0a318421f4f966ac7de9468a4b2b879e26a",
-      "sha256": "5b0ce210abf3242ecf1532c496c8d2dc2b94ed66f5a8c2ee7404e5e1bca30d3f"
+      "sha256": "73b8c42dff0b1f69ae9cdf31adb8dd9aa880047c923efe44ba8e49f4d9b2e140",
+      "localPatch": "2026-12-09: rebuilt locally from adapter-contract.js (CONTRACT_VERSION 2) with the member table, access/hosting mapping, self-send loopback, result and failure enums and the change process; upstream bytes pending backfill."
     },
     {
       "path": "desk-v1/src/shared/platform-labels.js",
@@ -261,9 +262,9 @@
     {
       "path": "electron/managed-session.cjs",
       "upstreamGitBlob": "a945cdf591869f4b591de6ab258747d806ce056e",
-      "sha256": "78446f7ba95b8c75e9b16d772be85aeb0669b2900d087d5b354e46bdf4ce19b4",
+      "sha256": "b4fab9ae1613ba786268c29d9e568592b35f9c5143fb445eca75f6103e5e7412",
       "upstreamSha256": "b08a03062b73e55bbf272db0eb1e5caf0ce60e9b6919f8cf16edeaed8e339a9f",
-      "localPatch": "Fixed main-process GET /api/client/config and authenticated POST /api/client/chat/summaries; 2026-11-24 fixed authenticated product reply transport, capability projection and AbortSignal forwarding; no arbitrary path, model or credential exposure Recognize explicitly unbilled managed learning throttle on the learning route; preserve receipt metadata and isolate this denial from reception."
+      "localPatch": "Fixed main-process GET /api/client/config and authenticated POST /api/client/chat/summaries; 2026-11-24 fixed authenticated product reply transport, capability projection and AbortSignal forwarding; no arbitrary path, model or credential exposure Recognize explicitly unbilled managed learning throttle on the learning route; preserve receipt metadata and isolate this denial from reception. 2026-12-09 设备码轮询把服务端在浏览器确认前返回的 HTTP 400 invalid_request 视作仍在等待授权并按 interval 继续轮询；令牌换到后账号同步失败（如 /me 回 503 model_not_ready 或无效响应）不再静默停在 authorizing，改为清掉确认码、给出明确状态，并用 loginIssue 保留服务端原因码供界面区分「账号已登录但托管侧未就绪」与「尚未登录」。"
     },
     {
       "path": "electron/model-profiles.cjs",
@@ -419,14 +420,14 @@
     {
       "path": "LICENSING.md",
       "upstreamGitBlob": "22d3f852c6a09edeb937dc940687008555e3f29f",
-      "sha256": "60d234b7093f07f68c83100b6a4412651f0a39f6da8e6c78e3faff64818270a0",
-      "localPatch": "2026-12-04: rewritten for Apache-2.0 with the relicensing basis, Apache-2.0 obligations, commercial arrangement note and the continuing effect of earlier versions under their then-current terms."
+      "sha256": "86ada32970fcf0ced74be52238851eac156208415f49945b0e07f21b4bc1193b",
+      "localPatch": "2026-12-09: rebuilt locally for the Apache-2.0 status, the relicensing basis, distribution obligations, the host-dependency boundary and the trademark limit; upstream bytes pending backfill."
     },
     {
       "path": "THIRD_PARTY_NOTICES.md",
       "upstreamGitBlob": "73773f6aececdc0ed10e0718da42a8a3d6208ae3",
-      "sha256": "183ca0b1d8d916cc13beedff3d9e9b015fa70e1c667689e967403f9f533ab324",
-      "localPatch": "2026-12-04: added the current licensing status of this directory (Apache-2.0) and clarified that the managed-server/New API paragraphs describe an upstream directory outside this client tree and keep their own upstream license."
+      "sha256": "ea02a319e6e0c975dcba6f530383c53379d0e744a2f7236f8093087f9bab5b42",
+      "localPatch": "2026-12-09: rebuilt locally to state that this directory bundles no third-party code, to list runtime dependencies that are not redistributed, and to record the no-license reference source; upstream bytes pending backfill."
     },
     {
       "path": "desk-v1/src/preload/console-preload.cjs",

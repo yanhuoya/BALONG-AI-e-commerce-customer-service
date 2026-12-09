@@ -22,6 +22,13 @@ export const routes: RouteRecordRaw[] = [
     component: () => import('@/modules/auxiliary').then((m) => m.RuntimeLogsView),
     meta: { title: '实时日志', float: true },
   },
+  {
+    // 开源许可清单：数据来自构建期生成的许可数据集，可离线查阅。
+    path: '/licenses',
+    name: 'openSourceLicenses',
+    component: () => import('@/modules/legal').then((m) => m.OpenSourceLicensesPanel),
+    meta: { title: '开源许可' },
+  },
   { path: '/float/messages', redirect: { name: 'floatAssist' } },
   {
     path: '/float/assist',

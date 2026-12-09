@@ -173,7 +173,16 @@ npm.cmd start
 
 原创代码与文档的授权范围采用 [Apache-2.0](LICENSE)，根目录 `NOTICE` 记录各部分版权与第三方边界；客户端随附的 `vendor/balong-runtime/` 同样采用 Apache-2.0，`vendor/xianyu-bridge/` 按同目录 LICENSE 提供且 `bridge.js` 字节未改动。第三方依赖与素材保留各自权利；平台名称、图标、商标与界面素材不因本仓库的软件许可而获得授权。
 
-许可范围以根目录 `LICENSE` 与 `NOTICE` 为准；`vendor/` 下各组件的来源与许可看该目录内的 `PROVENANCE.md`、`LICENSE` 与 `NOTICE`。
+许可材料清单：
+
+- [许可范围](docs/legal/LICENSE_SCOPE.md)：逐路径说明哪部分适用哪套条款
+- [许可政策](docs/legal/LICENSING.md)：入站贡献、分发义务、第三方引入规则、已知缺口
+- [第三方组件声明](docs/legal/THIRD_PARTY_NOTICES.md)：随包分发的 npm 依赖、Electron/Chromium、内嵌组件与素材
+- [商业授权说明](docs/legal/COMMERCIAL_LICENSE.md)：Apache-2.0 已授予的权利，以及托管服务、私有组件与商标的边界
+
+许可范围以根目录 `LICENSE` 与 `NOTICE` 为准；`vendor/` 下各组件的来源与许可见该目录内的 `PROVENANCE.md`、`LICENSE` 与 `LICENSING.md`。依赖变更后执行 `npm run licenses:gen` 重新生成第三方声明，`npm run check:licenses` 用于发布前确认声明未过期。
+
+软件内也能离线查：**配置中心 → 关于 → 开源许可**（等价地址 `#/licenses`），按「本项目 → 随包运行时 → 内嵌组件 → npm 依赖」列出组件、版本、许可证与原文，支持按名称、版本、许可证检索。这份数据由 `scripts/collectLicenses.mjs` 在构建时生成并打进安装包。
 
 BY 巴龙
 
