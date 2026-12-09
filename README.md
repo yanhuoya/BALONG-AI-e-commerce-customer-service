@@ -41,7 +41,8 @@
 
 - **闲鱼**：一等公民。通过 `vendor/xianyu-bridge` 桥接页面与消息流，含商品详情、素材同步、后台人工验证。
 - **拼多多**：商家后台会话、商品元数据、个人订单、采购日历、店铺弹窗等适配。
-- **千牛 / 抖店**：代码内有相应适配与边界处理；千牛相关的私有可执行组件不进本仓库（见下文「私有组件」）。
+- **抖店**：`vendor/balong-runtime/desk-v1` 内有 `doudian` 适配器与桥接注入脚本。
+- **千牛**：代码内有相应适配与边界处理；千牛相关的私有可执行组件不进本仓库（见下文「私有组件」）。
 
 不同平台的能力完整度并不一致，请以实际后台版本为准；平台改版会带来适配滞后，遇到异常请提 Issue 并附日志。
 
@@ -165,8 +166,8 @@ npm install
 
 根目录 `LICENSE` 为 Apache License 2.0，`NOTICE` 记录各部分版权与第三方边界。
 
-- `vendor/balong-runtime/`：Apache-2.0。
-- `vendor/xianyu-bridge/`：Apache-2.0，`bridge.js` 字节未改动，来源与哈希见其目录内 `LICENSE` 与 `PROVENANCE.md`（若缺失以提交历史中的清单为准）。
+- `vendor/balong-runtime/`：Apache-2.0，含 xianyu / pdd-web / doudian 三个平台适配器。
+- `vendor/xianyu-bridge/`：Apache-2.0，`bridge.js` 字节未改动；来源与授权说明见根目录 `NOTICE`，该目录的 `PROVENANCE.md` 未随本次源码快照附上。
 - npm 依赖、随附字体、MCP SDK 等第三方材料按各自许可处理。
 - 平台名称、图标、商标与界面素材不因本仓库的软件许可而获得授权。
 
