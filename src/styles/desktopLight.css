@@ -1,0 +1,97 @@
+/* Shared light styling for the app renderer, including dialogs teleported to body. */
+:root {
+  --el-color-primary: var(--desktopAccent);
+  --el-color-primary-rgb: 0, 105, 217;
+  --el-color-primary-dark-2: var(--desktopAccentStrong);
+  --el-color-primary-light-3: color-mix(in srgb, var(--desktopAccent) 70%, white);
+  --el-color-primary-light-5: color-mix(in srgb, var(--desktopAccent) 50%, white);
+  --el-color-primary-light-7: color-mix(in srgb, var(--desktopAccent) 30%, white);
+  --el-color-primary-light-8: color-mix(in srgb, var(--desktopAccent) 20%, white);
+  --el-color-primary-light-9: var(--desktopAccentTint);
+  --el-text-color-primary: var(--desktopText);
+  --el-text-color-regular: var(--desktopMuted);
+  --el-border-color: var(--desktopLine);
+  --el-border-color-light: var(--desktopLineSoft);
+  --el-fill-color-light: var(--desktopToolbar);
+  --el-border-radius-base: var(--desktopControlRadius);
+  --el-font-family: var(--desktopFont);
+}
+
+.applicationPage,
+.el-overlay {
+  font-family: var(--desktopFont);
+}
+
+:is(.el-dialog, .el-message-box) {
+  border-radius: var(--desktopCardRadius);
+  box-shadow: var(--desktopDialogShadow);
+}
+
+:is(.el-dialog__title, .el-message-box__title) {
+  color: var(--desktopText);
+  font-weight: 650;
+}
+
+.applicationPage .el-button:focus-visible,
+.el-overlay .el-button:focus-visible {
+  outline: 2px solid var(--desktopAccent);
+  outline-offset: 2px;
+}
+
+.applicationPage .shopManage .sidebarFooter {
+  background: var(--desktopSidebar);
+  border-color: var(--desktopLine);
+}
+
+.applicationPage .shopManage .siderNav :is(button, .siderFoldRow) {
+  font-family: var(--desktopFont);
+}
+
+.applicationPage .shopManage .siderNav .navIcon {
+  background: transparent;
+}
+
+.applicationPage .shopManage .siderNav .is-on .navIcon {
+  background: var(--desktopAccent);
+  color: var(--colorSurface);
+}
+
+.applicationPage .shopManage .main :is(.shopPanel, .shop-panel, .runtimeCard, .shopsPanel),
+.applicationPage .shopManage .library :is(.empty, .items button),
+.applicationPage .knowledgeManager .knowledgeContent .knowledgeCard,
+.applicationPage .runtimePage .runtimeCard,
+.applicationPage .logsWindow :is(.logsCard, .sessionList) {
+  border-color: var(--desktopLine);
+  border-radius: var(--desktopCardRadius);
+  background-color: var(--colorSurface);
+  box-shadow: var(--desktopControlShadow);
+}
+
+.applicationPage
+  .knowledgeManager
+  .knowledgeContent
+  .knowledgeCardEditable:is(:hover, :focus-within) {
+  border-color: var(--desktopAccent);
+  box-shadow: var(--desktopSelectedShadow);
+}
+
+.applicationPage .knowledgeManager,
+.applicationPage .replyMonitor {
+  font-family: var(--desktopFont);
+}
+
+.applicationPage .assistCenter .assistTitlebar,
+.applicationPage .replyMonitor .monitorPane > footer {
+  background: var(--desktopToolbar);
+  border-color: var(--desktopLine);
+}
+
+.applicationPage .assistCenter :is(.assistConversation, .assistEmptyCard) {
+  border-color: var(--desktopLine);
+  border-radius: var(--desktopCardRadius);
+}
+
+.applicationPage .assistCenter .assistConversation.selected {
+  background: var(--desktopAccentTint);
+  border-color: color-mix(in srgb, var(--desktopAccent) 28%, var(--desktopLine));
+}

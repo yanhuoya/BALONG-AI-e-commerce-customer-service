@@ -1,0 +1,269 @@
+import type { WebContents } from 'electron'
+import type { AssistSheetOutcome, AssistShop } from './assistPlatformHarvester'
+import type { PlatformItem, PlatformItemKind } from '../src/shared/contracts/platformEntries'
+import { assistHarvestLink, isAllowedAssistLink, type AssistPlatform } from './assistPlatformHost'
+import {
+  pddParticularIdent,
+  pddTicketDomSchema,
+  skimPddTicketDom,
+  skimPddAfterSaleDom,
+  hasShownPddCaptcha,
+  skimPddPagination,
+  pddPaginationSchema,
+} from './assistPlatformPdd'
+
+type Sheet = Pick<WebContents, 'getURL' | 'executeJavaScript'>
+const unknownSheet = (message: string): AssistSheetOutcome => ({
+  authenticated: null,
+  identityId: '',
+  identityName: '',
+  recognized: false,
+  items: [],
+  total: null,
+  complete: false,
+  message,
+})
+
+/** 列表适配只采用实页核对的结构；身份读取复用固定上游实现。 */
+export function buildAssistPlatformSkimmer(options: {
+  page(storeId: string): Sheet | undefined
+  collectionPage(
+    store: { id: string; platform: AssistPlatform },
+    kind: PlatformItemKind,
+    beacon?: AbortSignal,
+  ): Promise<Sheet>
+  refreshQuery(page: Sheet, kind: PlatformItemKind, beacon?: AbortSignal): Promise<void>
+  turnPage(
+    page: Sheet,
+    kind: PlatformItemKind,
+    direction: 'first' | 'next',
+    expected: number,
+    beacon?: AbortSignal,
+  ): Promise<void>
+  observeAfterSaleDetail?(
+    storeId: string,
+    rowIndex: number,
+    beacon?: AbortSignal,
+    orderNo?: string,
+  ): Promise<string>
+  identityScript(): string
+  observeTicketDetail?(
+    storeId: string,
+    rowIndex: number,
+    beacon?: AbortSignal,
+    orderNo?: string,
+  ): Promise<string>
+  rememberDetail?(storeId: string, kind: PlatformItemKind, id: string, url: string): void
+}) {
+  return async (
+    store: AssistShop,
+    kind: PlatformItemKind,
+    beacon?: AbortSignal,
+  ): Promise<AssistSheetOutcome> => {
+    beacon?.throwIfAborted()
+    if (store.platform !== 'pdd-web') return unknownSheet('抖店平台工单与售后尚未接入')
+    const platform = store.platform as AssistPlatform
+    const page = assistHarvestLink(platform, kind)
+      ? await options.collectionPage({ id: store.id, platform }, kind, beacon)
+      : options.page(store.id)
+    if (!page) return unknownSheet('请先打开平台后台，登录后同步')
+    if (!isAllowedAssistLink(platform, page.getURL()))
+      return unknownSheet('后台页面来源无效，请重新打开平台后台')
+    // 真实拼多多页面已出现此滑块提示；返回布尔值，不回传整页内容或尝试处理验证。
+    const verificationScript = `(${hasShownPddCaptcha.toString()})()`
+    const needsVerification: unknown = await page.executeJavaScript(verificationScript)
+    if (needsVerification === true)
+      return {
+        ...unknownSheet('平台需要人工验证，请打开平台后台完成验证后手动刷新'),
+        blocked: 'verification',
+      }
+    beacon?.throwIfAborted()
+    const url = new URL(page.getURL())
+    const login = /(?:^|\/)(?:login|signin|passport)(?:[/._-]|$)/i.test(url.pathname)
+    const result = unknownSheet('平台页面尚未识别，请进入工单或售后列表后同步')
+    if (login) return { ...result, authenticated: false }
+    if (platform === 'pdd-web') {
+      const identity: unknown = await page.executeJavaScript(options.identityScript())
+      beacon?.throwIfAborted()
+      if (identity && typeof identity === 'object') {
+        const authenticated: unknown = Reflect.get(identity, 'authenticated')
+        const mallId: unknown = Reflect.get(identity, 'mallId')
+        const storeName: unknown = Reflect.get(identity, 'storeName')
+        result.authenticated = typeof authenticated === 'boolean' ? authenticated : null
+        result.identityId = typeof mallId === 'string' ? mallId.slice(0, 100) : ''
+        result.identityName = typeof storeName === 'string' ? storeName.slice(0, 60) : ''
+      }
+    }
+    if (result.authenticated !== true) return result
+    if (
+      store.identityId
+        ? result.identityId !== store.identityId
+        : !store.storeName || result.identityName !== store.storeName
+    )
+      return { ...result, message: '后台店铺身份与当前店铺不一致，未读取列表' }
+    const refreshAskQuery = async () => {
+      try {
+        await options.refreshQuery(page, kind, beacon)
+        return true
+      } catch (error) {
+        if (!beacon?.aborted && (await page.executeJavaScript(verificationScript)) === true)
+          return false
+        throw error
+      }
+    }
+    let blockedKind: 'verification' | 'login' = 'verification'
+    const blocked = () => ({
+      ...unknownSheet(
+        blockedKind === 'login' ? '平台登录已失效，已暂停采集' : '平台需要人工验证，已暂停采集',
+      ),
+      blocked: blockedKind,
+      ...(blockedKind === 'login' ? { authenticated: false } : {}),
+    })
+    const verify = async () => {
+      beacon?.throwIfAborted()
+      if ((await page.executeJavaScript(verificationScript)) === true) return false
+      if (!isAllowedAssistLink(platform, page.getURL())) throw Error('平台页面来源已改变')
+      if (/(?:^|\/)(?:login|signin|passport)(?:[/._-]|$)/i.test(new URL(page.getURL()).pathname)) {
+        blockedKind = 'login'
+        return false
+      }
+      const identity: unknown = await page.executeJavaScript(options.identityScript())
+      beacon?.throwIfAborted()
+      if (
+        identity &&
+        typeof identity === 'object' &&
+        Reflect.get(identity, 'authenticated') === false
+      ) {
+        blockedKind = 'login'
+        return false
+      }
+      if (
+        !identity ||
+        typeof identity !== 'object' ||
+        Reflect.get(identity, 'authenticated') !== true ||
+        (store.identityId
+          ? Reflect.get(identity, 'mallId') !== store.identityId
+          : !store.storeName || Reflect.get(identity, 'storeName') !== store.storeName)
+      )
+        throw Error('后台店铺身份已改变，未采用本次结果')
+      return true
+    }
+    const skimDom = async () =>
+      pddTicketDomSchema.parse(
+        await page.executeJavaScript(
+          `(${(kind === 'ticket' ? skimPddTicketDom : skimPddAfterSaleDom).toString()})()`,
+        ),
+      )
+    if (!(await refreshAskQuery())) return blocked()
+    if (!(await verify())) return blocked()
+    let dom = await skimDom()
+    if (!dom.recognized) return { ...result, message: dom.message }
+    if (dom.total === null) throw Error('平台总数尚未识别')
+    const total = dom.total
+    const pagination = async () => {
+      const state = pddPaginationSchema.parse(
+        await page.executeJavaScript(
+          `(${skimPddPagination.toString()})(${dom.total},${dom.rows.length})`,
+        ),
+      )
+      if (!state) throw Error('平台页码或分页总数尚未识别')
+      return state
+    }
+    const turn = async (direction: 'first' | 'next', expected: number) => {
+      try {
+        await options.turnPage(page, kind, direction, expected, beacon)
+        return true
+      } catch (error) {
+        if (!beacon?.aborted && (await page.executeJavaScript(verificationScript)) === true)
+          return false
+        throw error
+      }
+    }
+    let state = await pagination()
+    if (state.current !== 1) {
+      if (!(await turn('first', state.current)) || !(await verify())) return blocked()
+      dom = await skimDom()
+      if (!dom.recognized) throw Error(dom.message)
+      state = await pagination()
+      if (state.current !== 1) throw Error('平台页码未回到第一页')
+    }
+    const items = new Map<string, PlatformItem>()
+    const signatures = new Set<string>()
+    let expectedSheet = 1
+    while (true) {
+      if (!(await verify())) return blocked()
+      if (state.current !== expectedSheet) throw Error('平台翻页未生效，页码不一致')
+      if (dom.total !== total) throw Error('平台总数在翻页期间已改变，保留上次结果')
+      if (!dom.rows.length && total > 0) throw Error('平台分页记录为空，未采用本次结果')
+      const watch = kind === 'ticket' ? options.observeTicketDetail : options.observeAfterSaleDetail
+      if (dom.rows.length && !watch) throw Error('平台详情编号尚未识别')
+      const ids: string[] = []
+      for (const row of dom.rows) {
+        beacon?.throwIfAborted()
+        let url: string
+        try {
+          url = await watch!(store.id, row.rowIndex, beacon, row.orderNo)
+        } catch (error) {
+          if (!(await verify())) return blocked()
+          throw error
+        }
+        // 导航观察是异步边界；关闭或切店后不得缓存晚到的详情映射。
+        if (!(await verify())) return blocked()
+        const id = pddParticularIdent(kind, url)
+        if (!id) throw Error('平台详情路由或编号已改变，未采用本次结果')
+        if (kind === 'aftersale' && new URL(url).searchParams.get('orderSn') !== row.orderNo)
+          throw Error('售后详情订单关联不一致')
+        options.rememberDetail?.(store.id, kind, id, url)
+        ids.push(id)
+        if (!items.has(id) && items.size >= 1000)
+          throw Error('平台记录超出单次采集上限，未采用不完整结果')
+        items.set(id, {
+          id,
+          storeId: store.id,
+          platform,
+          kind,
+          title: row.title,
+          status: row.status,
+          detailKey: id,
+          ...(row.orderNo ? { orderNo: row.orderNo } : {}),
+          ...(row.amount ? { amount: row.amount } : {}),
+          ...(row.deadline ? { deadline: row.deadline } : {}),
+        })
+      }
+      const checked = await skimDom()
+      if (
+        !checked.recognized ||
+        checked.total !== total ||
+        JSON.stringify(
+          checked.rows.map((row) => [row.orderNo, row.status, row.title, row.amount]),
+        ) !==
+          JSON.stringify(dom.rows.map((row) => [row.orderNo, row.status, row.title, row.amount]))
+      )
+        throw Error('平台列表在读取期间已改变，保留上次结果')
+      const signature = JSON.stringify(ids)
+      if (signatures.has(signature)) throw Error('平台返回重复页，已停止翻页')
+      signatures.add(signature)
+      if (items.size > total) throw Error('平台总数与去重记录不一致')
+      if (!state.hasNext) {
+        if (items.size !== total) throw Error('平台总数与已读取记录不一致，保留上次结果')
+        if (!(await verify())) return blocked()
+        return {
+          ...result,
+          recognized: true,
+          items: [...items.values()],
+          total,
+          complete: true,
+          message: kind === 'ticket' ? '待处理工单（近60天）' : '待商家处理售后（近3个月内）',
+        }
+      }
+      if (expectedSheet >= 50 || items.size >= 1000)
+        throw Error('达到单次采集上限，未提交部分结果，保留上次数据')
+      if (!(await turn('next', state.current)) || !(await verify())) return blocked()
+      expectedSheet++
+      dom = await skimDom()
+      if (!dom.recognized) throw Error(dom.message)
+      if (dom.total !== total) throw Error('平台总数在翻页期间已改变，保留上次结果')
+      state = await pagination()
+    }
+  }
+}

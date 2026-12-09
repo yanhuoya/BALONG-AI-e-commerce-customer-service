@@ -1,0 +1,139 @@
+import { z } from 'zod'
+import { answerCadenceModeSchema } from './backend'
+
+/**
+ * Only the three approved configuration groups are reachable through the agent
+ * interface. Model credentials, prompts, AI enable/send modes and debug
+ * commands intentionally have no schema here.
+ */
+const id = z.string().trim().min(1).max(200)
+const nonEmpty = (value: object) => Object.keys(value).length > 0
+
+export const agentConfigGroups = ['reply-pacing', 'welcome', 'vision'] as const
+export const agentConfigGroupSchema = z.enum(agentConfigGroups)
+export type AgentConfigGroup = z.infer<typeof agentConfigGroupSchema>
+
+export const answerCadenceConfigPatchSchema = z
+  .object({
+    mode: answerCadenceModeSchema.optional(),
+    customMinSeconds: z.number().int().min(1).max(3600).optional(),
+    customMaxSeconds: z.number().int().min(1).max(3600).optional(),
+  })
+  .strict()
+  .refine(nonEmpty, { message: '至少提供一个要修改的字段' })
+export type AnswerCadenceConfigPatch = z.infer<typeof answerCadenceConfigPatchSchema>
+
+export const greetingConfigPatchSchema = z
+  .object({
+    text: z.string().trim().max(200).optional(),
+    enabled: z.boolean().optional(),
+  })
+  .strict()
+  .refine(nonEmpty, { message: '至少提供一个要修改的字段' })
+export type GreetingConfigPatch = z.infer<typeof greetingConfigPatchSchema>
+
+export const sightConfigPatchSchema = z
+  .object({ enabled: z.boolean() })
+  .strict()
+  .refine(nonEmpty, { message: '至少提供一个要修改的字段' })
+export type SightConfigPatch = z.infer<typeof sightConfigPatchSchema>
+
+const answerCadenceReach = {
+  workspaceId: id,
+  group: z.literal('reply-pacing'),
+  storeId: id,
+}
+const greetingReach = {
+  workspaceId: id,
+  group: z.literal('welcome'),
+  storeId: id,
+}
+const sightReach = {
+  workspaceId: id,
+  group: z.literal('vision'),
+  storeId: id,
+}
+
+export const agentConfigGetSchema = z.discriminatedUnion('group', [
+  z.object(answerCadenceReach).strict(),
+  z.object(greetingReach).strict(),
+  z.object(sightReach).strict(),
+])
+export const agentConfigPreviewSchema = z.discriminatedUnion('group', [
+  z.object({ ...answerCadenceReach, patch: answerCadenceConfigPatchSchema }).strict(),
+  z.object({ ...greetingReach, patch: greetingConfigPatchSchema }).strict(),
+  z.object({ ...sightReach, patch: sightConfigPatchSchema }).strict(),
+])
+export const agentConfigAdoptSchema = z.discriminatedUnion('group', [
+  z
+    .object({
+      ...answerCadenceReach,
+      requestId: id,
+      expectedVersion: z.string().regex(/^[a-f0-9]{64}$/),
+      patch: answerCadenceConfigPatchSchema,
+    })
+    .strict(),
+  z
+    .object({
+      ...greetingReach,
+      requestId: id,
+      expectedVersion: z.string().regex(/^[a-f0-9]{64}$/),
+      patch: greetingConfigPatchSchema,
+    })
+    .strict(),
+  z
+    .object({
+      ...sightReach,
+      requestId: id,
+      expectedVersion: z.string().regex(/^[a-f0-9]{64}$/),
+      patch: sightConfigPatchSchema,
+    })
+    .strict(),
+])
+
+export interface AgentConfigFieldDescription {
+  type: 'boolean' | 'enum' | 'integer' | 'string'
+  values?: readonly string[]
+  min?: number
+  max?: number
+  maxLength?: number
+  default?: string | number | boolean
+  note?: string
+}
+
+/** Static discovery payload; field values always come from balongGetConfig. */
+export const agentConfigDescription = {
+  groups: [
+    {
+      group: 'reply-pacing',
+      scope: 'store',
+      fields: {
+        mode: {
+          type: 'enum',
+          values: answerCadenceModeSchema.options,
+          default: 'random-2-4',
+        },
+        customMinSeconds: { type: 'integer', min: 1, max: 3600 },
+        customMaxSeconds: { type: 'integer', min: 1, max: 3600 },
+      },
+      note: '只影响同一买家的排队节奏，不是模型生成耗时；AI开关和发送审批不变。',
+    },
+    {
+      group: 'welcome',
+      scope: 'store',
+      fields: {
+        text: { type: 'string', maxLength: 200 },
+        enabled: { type: 'boolean', default: false },
+      },
+      note: '启用前请填写欢迎文字；回复间隔在 reply-pacing 设置。',
+    },
+    {
+      group: 'vision',
+      scope: 'store',
+      fields: { enabled: { type: 'boolean', default: false } },
+      note: '只开放识图开关；不保证当前模型支持图片，保存仍由原生能力检查拒绝。',
+    },
+  ] as const,
+  versioning:
+    'get/preview返回version，apply必须原样带回expectedVersion；界面同时保存会使版本变化并被拒绝。requestId重复提交同样参数返回原结果。',
+} as const

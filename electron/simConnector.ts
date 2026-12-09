@@ -1,0 +1,152 @@
+import type { SimHub } from './simHub'
+import { simPlatformId, type SimNotice } from '../src/shared/contracts/simulation'
+
+/**
+ * 本机模拟店铺的适配器实现（契约 v2）。
+ *
+ * 真实适配器把调用转给平台页面 hook，这里把同一组合约方法转给主进程内的 SimHub：
+ * 采集监控器拿 drainEvents 增量收消息，回复引擎拿 popPending 认领待回复会话，
+ * 确认后的人工发送经 sendText 写回本机线程。
+ *
+ * 发送确认通过 conversationHistory 重新读取本机线程。可选的网页复核接口专供具有真实页面的适配器。
+ * 图片、视频和失败结果继续按契约如实返回。
+ */
+
+/** 与上游 adapter-contract 的 FAILURE_REASONS 对齐；这里只返回这些值。 */
+export type SimFailCause = 'hook_not_ready' | 'input_not_found' | 'input_busy' | 'send_unconfirmed'
+
+export type SimOutcome = { ok: true } & Record<string, unknown>
+export type SimFailure = { ok: false; reason: SimFailCause; detail: string }
+
+const ok = (extra: Record<string, unknown> = {}): SimOutcome => ({ ok: true, ...extra })
+const fail = (reason: SimFailCause, detail: string): SimFailure => ({
+  ok: false,
+  reason,
+  detail: detail.slice(0, 300),
+})
+
+/** 适配器工厂拿到的最小店铺信息；只用到 id 与店名。 */
+export interface SimConnectorShop {
+  id: string
+  storeName?: string
+  platform?: string
+}
+
+export class SimOnsiteConnector {
+  readonly id = simPlatformId
+  readonly accessMode = 'client-inject'
+  readonly platform = simPlatformId
+  readonly platformName = '本机模拟店铺'
+  readonly storeId: string
+  readonly storeName: string
+  readonly #hub: SimHub
+
+  constructor(store: SimConnectorShop, hub: SimHub) {
+    this.storeId = String(store.id)
+    this.storeName = String(store.storeName || store.id)
+    this.#hub = hub
+  }
+
+  supports(): SimOutcome {
+    return ok()
+  }
+
+  /** 无页面可注，认领前也不需要刷新视图；保持 ok 让引擎按正常链路推进。 */
+  async ensure(): Promise<SimOutcome> {
+    this.#hub.attach(this.storeId, this.storeName)
+    return ok()
+  }
+
+  async preparePending(): Promise<SimOutcome> {
+    return ok()
+  }
+
+  async pendingSnapshot(): Promise<SimOutcome> {
+    const snapshot = this.#hub.pendingSnapshot(this.storeId)
+    return ok({ count: snapshot.count, uids: snapshot.uids })
+  }
+
+  async popPending(): Promise<{
+    uid: string
+    messages: SimNotice[]
+    username: string
+    claimedAt: number
+  } | null> {
+    this.#hub.attach(this.storeId, this.storeName)
+    return this.#hub.claim(this.storeId)
+  }
+
+  async conversationHistory(
+    uid: string,
+    options: { limit?: number } = {},
+  ): Promise<SimOutcome | SimFailure> {
+    if (!uid) return fail('input_not_found', '缺少模拟顾客身份')
+    const limit = Number(options.limit) > 0 ? Math.min(Number(options.limit), 100) : 20
+    return ok({ messages: this.#hub.thread(this.storeId, String(uid), limit) })
+  }
+
+  async release(uid: string): Promise<SimOutcome | SimFailure> {
+    if (!uid) return fail('input_not_found', '缺少模拟顾客身份')
+    this.#hub.release(this.storeId, String(uid))
+    return ok({ released: true })
+  }
+
+  async discard(uid: string): Promise<SimOutcome | SimFailure> {
+    if (!uid) return fail('input_not_found', '缺少模拟顾客身份')
+    this.#hub.discard(this.storeId, String(uid))
+    return ok({ discarded: true })
+  }
+
+  /** 模拟店铺的人工回复也经统一发送入口写线程，没有额外的“平台侧已发”台账。 */
+  async popMerchantSent(): Promise<{ uid: string; message: SimNotice }[]> {
+    return this.#hub.popMerchantSent()
+  }
+
+  async syncAiEnabled(): Promise<SimOutcome> {
+    return ok()
+  }
+
+  async focusConversation(uid: string): Promise<SimOutcome | SimFailure> {
+    if (!uid) return fail('input_not_found', '缺少模拟顾客身份')
+    if (!this.#hub.personas(this.storeId).some((persona) => persona.uid === String(uid)))
+      return fail('input_not_found', '该模拟顾客不存在')
+    return ok()
+  }
+
+  /** 人工确认后才会走到这里；写入本机线程即代表“模拟页收到”，不代表真实平台送达。 */
+  async sendText(uid: string, text: string): Promise<SimOutcome | SimFailure> {
+    if (!uid) return fail('input_not_found', '缺少模拟顾客身份')
+    const content = String(text ?? '').trim()
+    if (!content) return fail('input_not_found', '回复内容不能为空')
+    try {
+      const message = this.#hub.sellerMessage(this.storeId, String(uid), content)
+      return ok({ msgId: message.msgId, delivered: '本机模拟页' })
+    } catch (error) {
+      return fail('input_not_found', error instanceof Error ? error.message : '模拟会话不可用')
+    }
+  }
+
+  async sendImage(uid: string): Promise<SimFailure> {
+    if (!uid) return fail('input_not_found', '缺少模拟顾客身份')
+    return fail('input_not_found', '模拟店铺暂不支持图片消息，请改用文字')
+  }
+
+  async sendVideo(uid: string): Promise<SimFailure> {
+    if (!uid) return fail('input_not_found', '缺少模拟顾客身份')
+    return fail('input_not_found', '模拟店铺暂不支持视频消息，请改用文字')
+  }
+
+  async drainEvents(sinceSeq = 0): Promise<SimOutcome> {
+    const result = this.#hub.drainEvents(this.storeId, Number(sinceSeq))
+    return ok({ seq: result.seq, events: result.events })
+  }
+
+  async probe(): Promise<SimOutcome> {
+    return ok({ platform: simPlatformId, accessMode: this.accessMode })
+  }
+}
+
+export function buildSimConnector(store: SimConnectorShop, hub: SimHub): SimOnsiteConnector {
+  if (store.platform !== simPlatformId) throw new Error('该店铺不是本机模拟店铺')
+  return new SimOnsiteConnector(store, hub)
+}

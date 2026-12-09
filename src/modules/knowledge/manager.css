@@ -1,0 +1,1392 @@
+.knowledgeManager {
+  --kmBg: var(--desktopCanvas);
+  --kmCard: var(--colorSurface);
+  --kmBorder: var(--desktopLine);
+  --kmMuted: var(--desktopMuted);
+  --kmAccent: var(--desktopAccent);
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  min-height: 0;
+  overflow: hidden;
+  padding: 16px 24px 12px;
+  background: var(--kmBg);
+  color: var(--desktopText);
+  font:
+    14px/1.65 'Microsoft YaHei',
+    sans-serif;
+  color-scheme: light;
+}
+.knowledgeManager * {
+  box-sizing: border-box;
+}
+.knowledgeManagerEmbedded {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  flex: 1;
+}
+.knowledgeRelationsActive > :not(.productRelationsPage) {
+  display: none;
+}
+.knowledgeManager h1,
+.knowledgeManager h2,
+.knowledgeManager p {
+  margin: 0;
+}
+.knowledgeManager h1 {
+  font-size: 23px;
+  line-height: 1.3;
+}
+.knowledgeManager h2 {
+  font-size: 19px;
+}
+.knowledgeManager button,
+.knowledgeManager input,
+.knowledgeManager select,
+.knowledgeManager textarea {
+  font: inherit;
+  color: inherit;
+}
+.knowledgeManager button {
+  cursor: pointer;
+  border: 1px solid var(--kmBorder);
+  background: #ffffff;
+  border-radius: 7px;
+  padding: 6px 12px;
+  min-height: 34px;
+  white-space: nowrap;
+}
+.knowledgeManager button:hover {
+  background: #f5f7fa;
+}
+.knowledgeManager button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.knowledgeManager button.primary {
+  background: var(--kmAccent);
+  border-color: var(--kmAccent);
+  color: #fff;
+}
+.knowledgeManager button.primary:hover:enabled {
+  background: var(--desktopAccentStrong);
+}
+.knowledgeManager button.danger {
+  color: #c45656;
+}
+.knowledgeManager input:not([type='checkbox']),
+.knowledgeManager select,
+.knowledgeManager textarea {
+  border: 1px solid #dcdfe6;
+  border-radius: 6px;
+  background: #ffffff;
+  padding: 7px 10px;
+  min-width: 0;
+}
+.knowledgeManager input[type='checkbox'] {
+  width: 16px;
+  height: 16px;
+  accent-color: #3977ff;
+  flex: none;
+}
+.knowledgeManager button:focus-visible,
+.knowledgeManager input:focus-visible,
+.knowledgeManager select:focus-visible,
+.knowledgeManager textarea:focus-visible {
+  outline: 2px solid var(--desktopAccent);
+  outline-offset: 2px;
+}
+.knowledgeTop {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex: none;
+}
+.knowledgeTop p,
+.knowledgeMuted {
+  color: var(--kmMuted);
+}
+.knowledgeTopTitle {
+  min-width: 0;
+}
+.knowledgeTopCompact {
+  gap: 6px 18px;
+}
+.knowledgeTopCompact .knowledgeTopTitle {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+}
+.knowledgeTopCompact .knowledgeTopTitle h1 {
+  white-space: nowrap;
+}
+.knowledgeTopCompact .knowledgeLibraryTabs {
+  margin: 0;
+  border: 0;
+}
+.knowledgeTopActions {
+  display: flex;
+  flex-wrap: wrap;
+  flex: 0 1 auto;
+  max-width: 100%;
+  align-items: center;
+  gap: 8px;
+}
+.knowledgeTopActions label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  max-width: 100%;
+}
+.knowledgeStorePickerLabel {
+  flex: none;
+  white-space: nowrap;
+  color: var(--kmMuted);
+  font-size: 13px;
+}
+.knowledgeStoreSelect {
+  flex: 0 1 auto;
+  width: max-content;
+  min-width: 0;
+  --el-border-radius-base: 8px;
+  --el-border-color: var(--kmBorder);
+}
+/* 让 Element Plus 的选中值参与宽度计算，空间不足时原地换行。 */
+.knowledgeStoreSelect .el-select__placeholder {
+  position: static;
+  width: auto;
+  max-width: 100%;
+  transform: none;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.knowledgeStoreSelect:disabled {
+  opacity: 0.6;
+}
+.knowledgeStoreIcon {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  border-radius: 4px;
+  object-fit: contain;
+}
+.knowledgeStoreOption {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+.knowledgeStoreOptionName {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.knowledgeStoreOptionPlatform {
+  flex: none;
+  color: var(--kmMuted);
+}
+/* 悬层挂在 body 上，不能用 .knowledgeManager 作用域选择器。 */
+.knowledgeStorePopper .el-select-dropdown__item {
+  height: auto;
+  padding: 6px 12px;
+  line-height: 1.6;
+}
+.knowledgeTabs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  border-bottom: 1px solid var(--kmBorder);
+  margin: 8px 0 12px;
+  flex: none;
+}
+.knowledgeTabs button {
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: none;
+  border-radius: 0;
+  padding: 6px 10px;
+  color: var(--kmMuted);
+}
+.knowledgeManager .knowledgeTabs > button {
+  align-self: stretch;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  padding-inline: 2px;
+  margin-inline: 8px;
+  background: transparent;
+}
+.knowledgeManager .knowledgeTabs > button.active {
+  border-bottom-color: #3268ff;
+  color: #172231;
+  font-weight: 700;
+}
+.knowledgeTabs small,
+.knowledgeManager .badge {
+  display: inline-block;
+  padding: 0 8px;
+  border-radius: 12px;
+  background: #ecf5ff;
+  color: #2453e8;
+  font-size: 14px;
+  margin-left: 8px;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.knowledgeManager .knowledgeTabs small {
+  padding: 1px 6px;
+  margin-left: 3px;
+  color: #60636a;
+  background: var(--desktopSegment);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.4;
+}
+.knowledgeManager .knowledgeTabs > button.active small {
+  color: #2453db;
+  background: #eaf0ff;
+}
+.knowledgeAnimatedTabs {
+  position: relative;
+}
+.knowledgeManager .knowledgeAnimatedTabs > button {
+  border-radius: 7px 7px 0 0;
+  transition:
+    background-color 160ms ease,
+    color 160ms ease;
+}
+.knowledgeManager .knowledgeAnimatedTabs > button.active {
+  border-bottom-color: transparent;
+}
+.knowledgeManager .knowledgeAnimatedTabs > button:hover {
+  background-color: #eaf0ff;
+  color: #2453db;
+}
+.knowledgeManager .knowledgeAnimatedTabs > button small {
+  transition:
+    background-color 160ms ease,
+    color 160ms ease;
+}
+.knowledgeTabIndicator {
+  position: absolute;
+  inset: var(--knowledge-tab-y, auto) auto auto 0;
+  width: var(--knowledge-tab-width, 0);
+  height: 2px;
+  border-radius: 2px;
+  background: var(--desktopAccent);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(var(--knowledge-tab-x, 0px));
+  transition:
+    transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    width 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 160ms ease;
+}
+.knowledgeAnimatedTabs:has(> button.active) .knowledgeTabIndicator {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .knowledgeManager .knowledgeAnimatedTabs > button,
+  .knowledgeManager .knowledgeAnimatedTabs > button small,
+  .knowledgeTabIndicator {
+    transition: none;
+  }
+}
+.knowledgeTools {
+  display: flex;
+  flex: 0 1 auto;
+  align-items: center;
+  justify-content: flex-end;
+  max-width: 100%;
+  min-width: 0;
+  margin-inline-start: auto;
+  gap: 6px;
+  margin-bottom: 4px;
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+}
+.knowledgeTools .knowledgeSearch {
+  flex: 0 1 auto;
+  width: clamp(145px, 23vw, 310px);
+  min-width: 0;
+}
+.knowledgeTools > button {
+  flex: none;
+}
+.knowledgeTools .knowledgeSettingsButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  min-height: 34px;
+  border: 1px solid #cbd4eb;
+  background: #fff;
+  border-radius: 7px;
+  color: #35456b;
+  font-weight: 600;
+}
+.knowledgeTools .knowledgeSettingsButton:hover {
+  background: #dde5fc;
+}
+.knowledgeTools .knowledgeSettingsButton[aria-current='page'] {
+  color: #fff;
+  background: #344fc7;
+}
+.knowledgeTools .knowledgeSettingsButton:focus-visible {
+  outline: 2px solid #344fc7;
+  outline-offset: 1px;
+}
+.knowledgeManager .spacer {
+  flex: 1;
+}
+.knowledgeMissHeading {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 0 2px 12px;
+  flex: none;
+}
+.knowledgeMissFilters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.knowledgeMissFilters button {
+  padding: 5px 14px;
+}
+.knowledgeMissFilters button.active {
+  border-color: #2864e8;
+  background: #ecf5ff;
+  color: #2453e8;
+  font-weight: 700;
+}
+.knowledgeToolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  flex: none;
+  margin-bottom: 8px;
+}
+.knowledgeUnifiedToolbar {
+  gap: 6px 12px;
+  margin-block: 6px 7px;
+  padding-bottom: 7px;
+  border-bottom: 1px solid var(--kmBorder);
+}
+.knowledgeProductTools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px 8px;
+  min-width: 0;
+}
+.knowledgeUnifiedToolbar .knowledgeTools {
+  margin-bottom: 0;
+}
+.knowledgeToolbarActions button svg {
+  width: 16px;
+  height: 16px;
+}
+.knowledgeToolbarActions button .chevron {
+  width: 11px;
+  height: 11px;
+}
+.knowledgeSearch {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex: 1 1 200px;
+  min-width: 0;
+}
+.knowledgeSearch svg {
+  position: absolute;
+  left: 12px;
+  width: 16px;
+  height: 16px;
+  color: #777b84;
+  pointer-events: none;
+}
+.knowledgeManager .knowledgeSearch input:not([type='checkbox']) {
+  width: 100%;
+  height: 36px;
+  border-color: var(--kmBorder);
+  border-radius: 9px;
+  padding-inline: 36px 12px;
+}
+.knowledgeSelection {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 9px;
+  padding: 6px 0;
+  color: var(--kmMuted);
+  font-size: 13px;
+  flex: none;
+}
+.knowledgeSelection label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.knowledgeSelection button {
+  padding: 2px 7px;
+  min-height: 27px;
+}
+.knowledgeSelection button:not(.primary, .danger) {
+  background: transparent;
+  border-color: transparent;
+}
+.knowledgeSelection button:not(.primary, .danger):enabled:hover {
+  background: #eeedea;
+  border-color: var(--kmBorder);
+}
+.knowledgeSelection span {
+  flex: 1 0 auto;
+}
+.knowledgeContent {
+  flex: 1;
+  min-height: 0;
+  /* 内嵌窗口只允许纵向滚动：横向可滚区域会在拖选时被浏览器自动横移，表现为内容被拖偏。 */
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding-right: 3px;
+}
+.knowledgeCard {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  background: var(--kmCard);
+  border: 1px solid var(--kmBorder);
+  border-radius: 10px;
+  padding: 17px 18px;
+  margin: 0 0 11px;
+}
+.knowledgeCardEditable {
+  position: relative;
+  transition:
+    border-color 150ms ease,
+    box-shadow 150ms ease;
+}
+.knowledgeCardEditable:has(> .knowledgeCardEditTarget:enabled:hover) {
+  border-color: color-mix(in srgb, var(--kmAccent) 48%, var(--kmBorder));
+  box-shadow: 0 4px 12px rgb(28 44 98 / 12%);
+}
+.knowledgeManager .knowledgeCardEditable > .knowledgeCardEditTarget {
+  position: absolute;
+  inset: 0;
+  min-height: 0;
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+  padding: 0;
+}
+.knowledgeManager .knowledgeCardEditable > .knowledgeCardEditTarget:focus-visible {
+  outline-offset: -2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .knowledgeCardEditable {
+    transition: none;
+  }
+}
+.collectionReceipt {
+  flex: none;
+  margin: 0 0 6px;
+  border: 1px solid #c8d7ee;
+  border-radius: 12px;
+  background: #fff;
+  font-size: 13px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.collectionReceipt > span,
+.collectionReceipt summary {
+  padding: 4px 10px;
+  color: #384573;
+}
+.collectionReceipt > span {
+  display: block;
+}
+.collectionReceipt summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  cursor: pointer;
+  font-weight: 600;
+  border-radius: inherit;
+  list-style: none;
+}
+.collectionReceipt summary::after {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border: solid var(--kmAccent);
+  border-width: 0 1.5px 1.5px 0;
+  flex: none;
+  margin: 0 3px 3px;
+  transform: rotate(45deg);
+}
+.collectionReceipt > span::before,
+.collectionReceipt summary::before {
+  content: '✓';
+  display: inline-grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  margin-inline-end: 7px;
+  color: var(--kmAccent);
+  background: #eef1ff;
+  border-radius: 7px;
+}
+.collectionReceipt summary {
+  justify-content: start;
+  gap: 0;
+}
+.collectionReceipt summary::after {
+  margin-inline-start: auto;
+}
+.collectionReceipt details[open] summary::after {
+  margin-block: 3px 0;
+  transform: rotate(225deg);
+}
+.collectionReceipt summary:focus-visible {
+  outline: 2px solid var(--kmAccent);
+  outline-offset: 1px;
+}
+.collectionReceipt ul {
+  margin: 0;
+  padding: 8px 16px 9px 30px;
+  border-top: 1px solid #e8ebf3;
+  background: #fafbff;
+  border-radius: 0 0 10px 10px;
+  max-height: min(24vh, 180px);
+  overflow: auto;
+}
+.collectionReceipt li + li {
+  margin-top: 6px;
+}
+.collectionReceipt small,
+.collectionReceipt li div {
+  color: var(--kmMuted);
+}
+.knowledgeCard > input {
+  margin-top: 7px;
+}
+.knowledgeCardBody {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.knowledgeCardHeading {
+  display: flex;
+  gap: 4px;
+  align-items: baseline;
+  flex-wrap: wrap;
+}
+.knowledgeCardHeading b {
+  color: #303133;
+}
+.knowledgeQuestionGroupTitle {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.knowledgeCardBody p {
+  margin: 8px 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.knowledgeCardBody .knowledgeStoreScope {
+  margin-block-end: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.knowledgeCardMedia {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+.knowledgeCardMedia button {
+  border-radius: 16px;
+  padding: 2px 10px;
+  color: #2453e8;
+}
+.knowledgeImageEmpty {
+  width: 150px;
+  min-height: 52px;
+  display: flex;
+  align-items: center;
+  color: #606266;
+  background: #f5f7fa;
+  border-radius: 6px;
+  justify-content: center;
+}
+.knowledgeCardActions {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  max-width: 310px;
+  justify-content: flex-end;
+}
+.knowledgeCardActions button {
+  padding: 4px 11px;
+}
+.knowledgeManager:has(> .knowledgePagination) {
+  padding-bottom: 4px;
+}
+.knowledgeEmpty {
+  padding: 55px 20px;
+  text-align: center;
+  color: var(--kmMuted);
+}
+.knowledgeAlert {
+  background: #ecf5ff;
+  border: 1px solid #b3d8ff;
+  border-radius: 6px;
+  padding: 8px 12px;
+  margin-bottom: 10px !important;
+  overflow-wrap: anywhere;
+  flex: none;
+}
+.knowledgeAlert.error {
+  background: #fef0f0;
+  border-color: #fbc4c4;
+  color: #a83434;
+}
+.knowledgeAlert button {
+  padding: 0 8px;
+  margin-left: 10px;
+}
+.knowledgeManager .capability {
+  padding: 7px 0;
+  font-size: 14px;
+}
+.knowledgeWorkspace {
+  position: fixed;
+  inset: 100px 24px 20px;
+  z-index: 20;
+  background: #ffffff;
+  border: 1px solid #dcdfe6;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  box-shadow: 0 18px 70px #0f17241f;
+  overflow: hidden;
+}
+.knowledgeWorkspace.productEditorWorkspace {
+  --productEditorInset: clamp(12px, 2vw, 24px);
+  --productEditorCanvas: var(--desktopCanvas);
+  container: product-editor / inline-size;
+  color: var(--desktopText);
+  font-family: var(--desktopFont);
+  border-radius: var(--desktopCardRadius);
+  inset: calc(var(--titlebarHeight, 52px) + 16px) 16px 16px;
+  width: min(1280px, calc(100% - 32px));
+  height: min(860px, calc(100% - var(--titlebarHeight, 52px) - 32px));
+  margin: auto;
+  box-sizing: border-box;
+}
+@media (max-width: 760px) {
+  .knowledgeWorkspace.productEditorWorkspace {
+    inset: calc(var(--titlebarHeight, 52px) + 8px) 8px 8px;
+    width: calc(100% - 16px);
+    height: calc(100% - var(--titlebarHeight, 52px) - 16px);
+  }
+}
+/* 有左右分栏时贴合内容区；窄屏导航堆叠后沿用覆盖窗口的编辑区。 */
+@media (width > 820px) {
+  .knowledgeManagerEmbedded:has(> .productEditorWorkspace) {
+    /* 背景列表的滚动条不占用编辑宽度。 */
+    scrollbar-width: none;
+  }
+  .knowledgeManagerEmbedded > .knowledgeWorkspace.productEditorWorkspace {
+    position: absolute;
+    inset: 0;
+    width: auto;
+    height: auto;
+    margin: 0;
+  }
+}
+.knowledgeWorkspace > header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--kmBorder);
+  flex: none;
+}
+.knowledgeWorkspaceHeading {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+.knowledgeWorkspaceHeading .knowledgeWorkspaceThumbnail {
+  width: 64px;
+  height: 64px;
+  flex: none;
+  border: 1px solid var(--kmBorder);
+  border-radius: 9px;
+}
+.knowledgeWorkspaceHeadingText {
+  min-width: 0;
+}
+.knowledgeWorkspaceHeading h2 {
+  margin: 0 0 5px;
+  font-size: 18px;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+.knowledgeWorkspaceMeta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 12px;
+  margin: 0;
+  font-size: 13px;
+}
+.knowledgeWorkspaceSave {
+  flex: none;
+}
+.knowledgeWorkspace > nav {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  padding: 10px 20px;
+  border-bottom: 1px solid var(--kmBorder);
+  flex: none;
+}
+/* 综合页需在固定弹层剩余高度内收缩并滚动，避免长进度和图片结果被父容器裁掉。 */
+.knowledgeWorkspaceBody > .productPackage {
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+.knowledgeReviewGrid {
+  display: grid;
+  grid-template-columns: minmax(240px, 0.8fr) minmax(300px, 1.2fr);
+  min-height: 0;
+  flex: 1;
+  overflow: hidden;
+}
+.knowledgeReplyContext {
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+  padding: 18px 20px;
+  overflow: auto;
+}
+.knowledgeEntryList,
+.knowledgeEditor,
+.knowledgeSources,
+.knowledgeTrial {
+  padding: 18px 20px;
+  min-height: 0;
+  min-width: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+.knowledgeEntryList {
+  border-right: 1px solid var(--kmBorder);
+}
+.knowledgeManager button.knowledgeCardPending,
+.knowledgePointStatus[data-state='draft'] {
+  color: #754b05;
+  background: #fff2cf;
+  border-color: #edcf85;
+}
+.knowledgeManager button.knowledgeCardPending:hover:enabled {
+  background: #ffe6a8;
+}
+.knowledgePointStatus {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border-radius: 5px;
+  padding: 2px 6px;
+}
+.knowledgePointStatus[data-state='approved'] {
+  color: #17643a;
+  background: #e2f5e9;
+}
+.knowledgeEntryRows {
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.knowledgeEntryRows > li + li {
+  border-top: 1px solid var(--kmBorder);
+}
+.knowledgeEntryRows > li {
+  padding: 5px 0;
+}
+.knowledgeEntry {
+  display: block;
+  width: 100%;
+  text-align: left;
+  white-space: normal !important;
+  margin: 0;
+}
+.knowledgeManager .knowledgeEntry[aria-pressed='true'] {
+  border-color: var(--kmAccent);
+  background: #eef2ff;
+}
+.knowledgeEntry b,
+.knowledgeEntryMeta {
+  display: block;
+}
+.knowledgeEntryMeta {
+  color: var(--kmMuted);
+}
+.knowledgeEditor label,
+.knowledgeSettings label,
+.knowledgeModal label {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-bottom: 13px;
+}
+.knowledgeEditor input,
+.knowledgeEditor textarea,
+.knowledgeEditor select {
+  width: 100%;
+}
+.knowledgeEditor textarea {
+  resize: vertical;
+}
+.knowledgeManager fieldset {
+  border: 1px solid var(--kmBorder);
+  border-radius: 6px;
+  margin-bottom: 13px;
+}
+.knowledgeManager fieldset label {
+  flex-direction: row;
+  align-items: center;
+  display: inline-flex;
+  margin-right: 14px;
+}
+.knowledgeEditorActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+.knowledgeManager pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  background: #f5f7fa;
+  border: 1px solid var(--kmBorder);
+  border-radius: 6px;
+  padding: 12px;
+  font:
+    14px/1.65 'Microsoft YaHei',
+    sans-serif;
+  max-height: 340px;
+  overflow: auto;
+}
+.knowledgeSourceGroup {
+  margin-top: 16px;
+  padding: 12px;
+  border: 1px solid var(--kmBorder);
+  border-radius: 8px;
+}
+.knowledgeSourceGroup summary {
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+.knowledgeSourceGroup article {
+  margin-top: 12px;
+}
+.knowledgeSourceGroup article > details > summary {
+  padding: 8px 0;
+}
+.knowledgeSources .knowledgeThumbnail {
+  margin: 8px 8px 8px 0;
+}
+.knowledgeTrial > input {
+  width: min(650px, 100%);
+  margin: 12px 8px 16px 0;
+}
+.knowledgeTrial > article {
+  padding: 15px;
+  background: #f5f7fa;
+  border-radius: 8px;
+  white-space: pre-wrap;
+}
+.knowledgeSettings {
+  max-width: 650px;
+  padding: 20px;
+}
+.knowledgeSettings label:has(input[type='checkbox']) {
+  flex-direction: row;
+  align-items: center;
+}
+.knowledgeModalBackdrop {
+  position: fixed;
+  inset: 0;
+  background: #0f17244d;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  z-index: 40;
+}
+.knowledgeModal {
+  background: #ffffff;
+  border: 1px solid #dcdfe6;
+  border-radius: 12px;
+  max-width: 850px;
+  width: 100%;
+  max-height: calc(100vh - 48px);
+  overflow: auto;
+  padding: 24px;
+  box-shadow: 0 25px 80px #0f17244d;
+}
+.knowledgeModal > h2 {
+  margin-bottom: 12px;
+}
+.knowledgeModal > p {
+  margin-bottom: 16px;
+}
+.knowledgeModal footer {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 20px;
+}
+.knowledgeModal .knowledgeReviewRow {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  padding: 14px;
+  border: 1px solid var(--kmBorder);
+  border-radius: 8px;
+  background: #f5f7fa;
+  gap: 12px;
+}
+.knowledgeReviewRow p {
+  white-space: pre-wrap;
+  margin: 8px 0;
+}
+.knowledgeReviewRow small {
+  color: var(--kmMuted);
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.knowledgeModal label:has(input[type='checkbox']) {
+  flex-direction: row;
+  align-items: flex-start;
+}
+.knowledgeManager small {
+  font-size: 14px;
+}
+.knowledgeProductProfileLoading {
+  padding: 20px;
+  color: var(--kmMuted);
+  font-size: 14px;
+}
+@media (max-width: 1100px) {
+  .knowledgeManager {
+    padding: 16px;
+  }
+  .knowledgeCard {
+    gap: 12px;
+    padding: 14px;
+    flex-wrap: wrap;
+  }
+  .knowledgeCardActions {
+    width: 100%;
+    max-width: none;
+    margin-left: 28px;
+    justify-content: flex-start;
+  }
+  .knowledgeTabs .spacer {
+    display: none;
+  }
+  .knowledgeCardBody {
+    flex-basis: calc(100% - 42px);
+  }
+}
+@media (max-width: 820px) {
+  .knowledgeTop {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+  .knowledgeTabs button {
+    padding: 8px;
+  }
+  .knowledgeWorkspace {
+    inset: 86px 10px 10px;
+  }
+  .knowledgeReviewGrid {
+    grid-template-columns: 1fr;
+    overflow: auto;
+  }
+  .knowledgeEntryList {
+    border-right: 0;
+    border-bottom: 1px solid var(--kmBorder);
+    max-height: 240px;
+    overflow: auto;
+  }
+  .knowledgeEditor {
+    overflow: visible;
+  }
+  .knowledgeWorkspace > header,
+  .knowledgeWorkspace > nav {
+    padding: 10px 14px;
+  }
+  .knowledgeModalBackdrop {
+    padding: 12px;
+  }
+  .knowledgeModal {
+    padding: 18px;
+  }
+}
+
+.knowledgeManager input::placeholder,
+.knowledgeManager textarea::placeholder {
+  color: #909399;
+  opacity: 1;
+}
+.knowledgeClearSettings {
+  margin-top: 24px;
+  padding: 18px;
+  border: 1px solid #ffccc7;
+  border-radius: 8px;
+  background: #fffafa;
+}
+.knowledgeClearSettings h3 {
+  margin: 0 0 10px;
+}
+.knowledgeClearSettings p {
+  line-height: 1.6;
+}
+.knowledgeFirstImport {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 260px;
+  padding: 32px 20px;
+  text-align: center;
+  background: #fafcff;
+  border: 1px dashed #d5dfef;
+  border-radius: 10px;
+}
+.knowledgeFirstImport h2 {
+  margin: 0;
+  font-size: 18px;
+}
+.knowledgeFirstImport p {
+  margin: 0;
+  line-height: 1.7;
+}
+.knowledgeFirstImportIcon {
+  font-size: 26px;
+  color: #3268ed;
+}
+.knowledgeFirstImportActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+}
+.knowledgeModal.knowledgeCatalogDialog {
+  width: min(1120px, calc(100vw - 48px));
+  max-width: none;
+}
+.catalogSearch {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-block: 12px;
+}
+.catalogSearch input {
+  flex: 1;
+  min-width: min(100%, 190px);
+}
+.knowledgeToolbar {
+  align-items: center;
+}
+.knowledgeToolbarActions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.knowledgeToolbarActions button {
+  box-sizing: border-box;
+  height: 36px;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.knowledgeToolbarActions .el-dropdown {
+  color: inherit;
+  font: inherit;
+}
+.knowledgeToolbarMenu .el-dropdown-menu {
+  padding: 6px;
+}
+.knowledgeToolbarMenu .el-dropdown-menu__item {
+  min-height: 34px;
+  border-radius: 6px;
+  font-size: 13px;
+}
+@media (max-width: 760px) {
+  .knowledgeSearch {
+    flex-basis: 100%;
+    width: 100%;
+    min-width: 0;
+  }
+  .knowledgeToolbarActions {
+    width: 100%;
+  }
+}
+
+.knowledgeToolbarMenu .knowledgeMenuScope {
+  max-width: 260px;
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: #64748b;
+  background: #f1f6fc;
+  cursor: default;
+}
+.knowledgeGeneralHeading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 16px 0;
+}
+.knowledgeGeneralHeading h2 {
+  margin: 0;
+  font-size: 16px;
+}
+.knowledgeAdvancedSettings {
+  margin-top: 18px;
+}
+.knowledgeAdvancedSettings summary {
+  cursor: pointer;
+  margin-bottom: 10px;
+}
+
+.knowledgeWorkspace.compactReviewEditor {
+  inset: 50% auto auto 50%;
+  transform: translate(-50%, -50%);
+  width: min(820px, calc(100% - 32px));
+  height: min(660px, calc(100% - 48px));
+  box-sizing: border-box;
+}
+.reviewEditorProducts {
+  padding: 8px 20px 0;
+  max-height: 100px;
+  overflow: auto;
+  flex: none;
+}
+
+.knowledgeWorkspaceBody {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  min-width: 0;
+  overflow: hidden;
+}
+.knowledgeWorkspaceTabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.productEditorWorkspace > header {
+  padding: 14px var(--productEditorInset);
+  background: var(--desktopToolbar);
+  border-bottom: 0;
+}
+.productEditorWorkspace > nav {
+  padding: 0 var(--productEditorInset) 12px;
+  background: var(--desktopToolbar);
+}
+.productEditorWorkspace .knowledgeWorkspaceHeading .knowledgeWorkspaceThumbnail {
+  width: 52px;
+  height: 52px;
+  border-radius: 12px;
+}
+.productEditorWorkspace .knowledgeWorkspaceHeading h2 {
+  font-size: clamp(15px, 1.45vw, 19px);
+  font-weight: 650;
+}
+.productEditorWorkspace .knowledgeWorkspaceMeta {
+  flex-wrap: nowrap;
+  align-items: baseline;
+  white-space: nowrap;
+}
+.productEditorWorkspace .knowledgeWorkspaceMeta > span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.productEditorWorkspace .knowledgeWorkspaceSave {
+  border-radius: 999px;
+}
+.productEditorWorkspace .knowledgeWorkspaceTabs {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  width: fit-content;
+  max-width: 100%;
+  padding: 3px;
+  gap: 3px;
+}
+.knowledgeManager .productEditorWorkspace .knowledgeWorkspaceTabs button {
+  min-height: 32px;
+  padding: 4px clamp(7px, 1.25vw, 16px);
+  border: 1px solid transparent;
+  background: transparent;
+  font-weight: 600;
+  white-space: normal;
+}
+.knowledgeManager .productEditorWorkspace .knowledgeWorkspaceTabs button:focus-visible {
+  outline-offset: -2px;
+}
+.productEditorWorkspace .knowledgeWorkspaceBody,
+.productEditorWorkspace .knowledgeProductProfile {
+  background: var(--productEditorCanvas);
+}
+.knowledgeSources {
+  flex: 1;
+}
+.productEditorWorkspace
+  :is(.knowledgeSources, .knowledgeReplyContext, .knowledgeProductProfileLoading) {
+  padding: var(--productEditorInset);
+  scrollbar-gutter: stable both-edges;
+}
+.productEditorWorkspace .knowledgeReviewGrid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: minmax(0, 1fr);
+  gap: 12px;
+  padding: var(--productEditorInset);
+  overflow: hidden;
+  scrollbar-gutter: stable both-edges;
+}
+.productEditorWorkspace
+  .knowledgeReviewGrid
+  > :is(.knowledgeEntryList, .knowledgeEditor, .knowledgeEmpty) {
+  min-width: 0;
+  padding: 16px;
+  background: var(--kmCard);
+  border: 1px solid var(--kmBorder);
+  border-radius: var(--desktopCardRadius);
+  overflow: auto;
+}
+.productEditorWorkspace .knowledgeEntryRows > li {
+  padding: 3px 0;
+}
+.productEditorWorkspace .knowledgeEntryRows > li + li {
+  border-color: var(--desktopLineSoft);
+}
+.productEditorWorkspace .knowledgeEntryRows .knowledgeEntry {
+  padding: 9px 12px;
+  border-radius: 10px;
+  border-color: transparent;
+}
+.knowledgeManager .productEditorWorkspace .knowledgeEntryRows .knowledgeEntry[aria-pressed='true'] {
+  color: var(--desktopAccentStrong);
+  background: var(--desktopAccentTint);
+}
+.productEditorWorkspace .knowledgeEditor :is(input, textarea, select) {
+  border-radius: 9px;
+}
+.productEditorWorkspace .sourceActions button {
+  border-radius: 999px;
+}
+@container product-editor (max-width: 760px) {
+  .productEditorWorkspace .knowledgeReviewGrid {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto;
+    align-content: start;
+    overflow: auto;
+  }
+  .productEditorWorkspace .knowledgeReviewGrid > .knowledgeEntryList {
+    max-height: 210px;
+  }
+  .productEditorWorkspace .knowledgeReviewGrid > .knowledgeEditor {
+    overflow: visible;
+  }
+  .productEditorWorkspace .knowledgeWorkspaceHeading {
+    gap: 8px;
+  }
+  .productEditorWorkspace .knowledgeWorkspaceHeading .knowledgeWorkspaceThumbnail {
+    width: 42px;
+    height: 42px;
+  }
+}
+.sourceActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin-bottom: 16px;
+}
+.knowledgeSources .knowledgeSourceGroup {
+  margin-top: 14px;
+  padding: 0;
+  background: transparent;
+  border: 0;
+}
+.knowledgeSourceGroup > summary {
+  padding: 8px 0;
+}
+.knowledgeSourceGroup > summary small {
+  margin-left: 10px;
+  color: var(--kmMuted);
+}
+.knowledgeSources .sourceRecord {
+  margin-block: 6px 12px;
+  padding: 10px clamp(12px, 2vw, 20px) 14px;
+  border: 1px solid var(--kmBorder);
+  border-radius: 12px;
+  background: white;
+}
+.sourceRecordMeta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 14px;
+  margin-block: 1px 16px;
+  color: var(--kmMuted);
+  font-size: 13px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.sourceRecordMeta span:first-child {
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: #eef2fa;
+  color: #344969;
+}
+.sourceRecordRaw {
+  margin-top: 12px;
+  color: #344969;
+}

@@ -1,0 +1,114 @@
+import type { SendProposal } from './assessConsole'
+import { sheetAssessFingerprint, sheetAssessSchema } from './dialogAssess'
+import type { GreetingPreference } from '../src/shared/contracts/greeting'
+import { shopAnswerIssue, type ShopAnswerMode } from './shopAnswerMode'
+
+export interface AnswerValidityGateChoice {
+  /** Begin one synchronous state check; adapters may share one snapshot across the three readers. */
+  beginRead?(): void
+  readWelcome(storeId: string): GreetingPreference | undefined
+  readStore(storeId: string): ShopAnswerMode | undefined
+  conversation(storeId: string, uid: string): { fingerprint: string; lastFrom: string }
+  /** 让复核窗口把已批准的候选标为未发送，避免界面一直停在“正在发送”。 */
+  cancel(proposal: SendProposal, reason: string): void
+  /** 候选被取消时同步释放 PDD 一次性发送租约。 */
+  releaseSendAuthorization?(storeId: string, uid: string): void
+  signal?: AbortSignal
+  log?(reason: string): void
+}
+
+const attachmentIssue = (preference: GreetingPreference | undefined, version: number): string => {
+  if (!preference?.enabled) return '欢迎已停用，未发送。'
+  if (preference.version !== version) return '欢迎配置已更新，未发送。'
+  return ''
+}
+
+/** 在批准后核对当前会话，将核对延续到真正发送。回复间隔由 worker 统一执行。 */
+export function buildAnswerValidityGate(
+  options: AnswerValidityGateChoice,
+): (proposal: SendProposal, approved: boolean) => Promise<boolean> {
+  return async (proposal, approved) => {
+    if (!approved) return false
+    const affixed = proposal.welcome
+    const reject = (reason: string) => {
+      options.cancel(proposal, reason)
+      options.releaseSendAuthorization?.(proposal.storeId, proposal.uid)
+      options.log?.(reason)
+      return false
+    }
+    // 每次批准都必须先开启一次新的同步读取，再捕获 baseline；local-runtime 的
+    // beginRead 会缓存 welcomeCheckSnapshot，若复用上一条回复的快照会把稳定回复误判为新消息。
+    options.beginRead?.()
+    // 绝不按正文前缀猜测欢迎语：只有厂商明确标记实际附加了欢迎才检查其版本。
+    if (affixed) {
+      const preference = options.readWelcome(proposal.storeId)
+      const issue = attachmentIssue(preference, affixed.version)
+      if (issue) return reject(issue)
+    }
+    // 所有批准候选都绑定批准时的目标会话；无欢迎的普通回复也必须在 worker 的
+    // 排队/重新定位和适配器输入/点击阶段拒绝批准后到达的新买家消息。
+    const baseline = options.conversation(proposal.storeId, proposal.uid)
+    const originalCurrent = proposal.isCurrent.bind(proposal)
+    const auditCurrent = () => {
+      options.beginRead?.()
+      const issue = shopAnswerIssue(options.readStore(proposal.storeId))
+      if (issue) return issue.message
+      if (!originalCurrent()) return '会话或店铺状态已变化，未发送。'
+      const latest = options.conversation(proposal.storeId, proposal.uid)
+      if (latest.fingerprint !== baseline.fingerprint) {
+        if (latest.lastFrom === 'buyer') proposal.retryNewMessage = true
+        return '检测到该买家会话已有新消息，未发送。'
+      }
+      if (!affixed) return ''
+      const currentPreference = options.readWelcome(proposal.storeId)
+      if (!currentPreference?.enabled) return '欢迎已停用，未发送。'
+      if (currentPreference.version !== affixed.version) return '欢迎配置已更新，未发送。'
+      return ''
+    }
+    // Keep these checks attached through the worker's focus/read and adapter's input/click phases.
+    // Capture the original predicate above so the wrapper never recursively calls itself.
+    let invalidated = false
+    const invalidate = (reason: string) => {
+      // 已在发送中的旧候选一旦因新消息/停店失效，必须结束“正在发送”显示；只处理一次。
+      if (!invalidated) {
+        invalidated = true
+        options.cancel(proposal, reason)
+        options.releaseSendAuthorization?.(proposal.storeId, proposal.uid)
+      }
+      return false
+    }
+    proposal.isCurrent = () => {
+      if (options.signal?.aborted) return invalidate('本地服务已关闭，未发送。')
+      try {
+        const reason = auditCurrent()
+        return reason ? invalidate(reason) : true
+      } catch {
+        return invalidate('会话状态无法核对，未发送。')
+      }
+    }
+    if (!proposal.isCurrent()) return false
+    if (!affixed) return true
+    const sheetBaseline = sheetAssessFingerprint(proposal.pageReview)
+    const confirmFresh =
+      proposal.getPageReview && sheetBaseline
+        ? async () => {
+            let latest: unknown
+            try {
+              latest = await proposal.getPageReview?.(false)
+            } catch {
+              return '暂时无法核对这位买家的网页消息，未发送。'
+            }
+            const current = sheetAssessFingerprint(latest)
+            if (!current) return '暂时无法核对这位买家的网页消息，未发送。'
+            if (current === sheetBaseline) return ''
+            const parsed = sheetAssessSchema.safeParse(latest)
+            if (parsed.success && parsed.data.messages.at(-1)?.from === 'buyer')
+              proposal.retryNewMessage = true
+            return '检测到该买家网页消息已变化，未发送。'
+          }
+        : undefined
+    const reason = await confirmFresh?.()
+    if (reason) return reject(reason)
+    return proposal.isCurrent()
+  }
+}

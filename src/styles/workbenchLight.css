@@ -1,0 +1,297 @@
+/* Scope the desktop palette to the workbench and keep the existing platform views. */
+.workbenchShell {
+  --consoleBlue: var(--desktopAccent);
+  --consoleBlueDeep: var(--desktopAccentStrong);
+  --consoleBlueSoft: var(--desktopAccentTint);
+  --consoleBorder: var(--desktopLine);
+  --consoleBorderSoft: var(--desktopLineSoft);
+  --consoleSurface: #fff;
+  --consoleTitlebarBg: var(--desktopToolbar);
+  --consoleShadowSoft: var(--desktopControlShadow);
+  --consoleText: var(--desktopText);
+  --workbenchSidebar: var(--desktopSidebar);
+  --workbenchCanvas: var(--desktopCanvas);
+  --workbenchSecondaryText: var(--desktopMuted);
+  background: var(--workbenchCanvas);
+}
+
+.workbenchShell .workbenchTitlebar,
+.workbenchShell .topBrandBlock .brandMark,
+.workbenchShell .storeSidebar.myPlatform,
+.workbenchShell .workbenchMain > .storeHome {
+  font-family: var(--desktopFont);
+}
+
+.workbenchShell .workbenchTitlebar {
+  color: var(--consoleText);
+  background: var(--consoleTitlebarBg);
+  border-color: var(--consoleBorder);
+  box-shadow: none;
+}
+
+.workbenchShell .topHeaderCapsule {
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  left: 50%;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 4px;
+  transform: translate(-50%, -50%);
+  -webkit-app-region: no-drag;
+  app-region: no-drag;
+}
+
+:is(.workbenchShell, .assistCenter, .shopsRestored, .productEditorWorkspace)
+  .workbenchGlassMaterial {
+  border: 1px solid var(--desktopLine);
+  border-radius: 999px;
+  background: var(--desktopSegment);
+  box-shadow: inset 0 1px 0 #ffffff80;
+}
+
+@supports (backdrop-filter: blur(1px)) {
+  :is(.workbenchShell, .assistCenter, .shopsRestored, .productEditorWorkspace)
+    .workbenchGlassMaterial {
+    background: color-mix(in srgb, var(--desktopSegment) 86%, transparent);
+    backdrop-filter: blur(16px);
+  }
+}
+
+:is(.workbenchShell, .assistCenter, .shopsRestored, .productEditorWorkspace) .workbenchGlassTrack {
+  position: relative;
+  isolation: isolate;
+}
+
+.workbenchShell .topNavigation {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+:is(.workbenchShell, .assistCenter, .shopsRestored, .productEditorWorkspace)
+  .workbenchGlassTrack
+  button {
+  position: relative;
+  z-index: 1;
+  color: var(--desktopMuted);
+  border-radius: 999px;
+}
+
+:is(.workbenchShell, .assistCenter, .shopsRestored, .productEditorWorkspace)
+  .workbenchGlassTrack
+  button:hover:not(.active) {
+  color: var(--desktopText);
+  background: #ffffff52;
+}
+
+:is(.workbenchShell, .assistCenter, .shopsRestored, .productEditorWorkspace)
+  .workbenchGlassTrack
+  button.active {
+  color: var(--desktopText);
+  font-weight: 600;
+  background: transparent;
+  box-shadow: none;
+}
+
+:is(.workbenchShell, .assistCenter, .shopsRestored, .productEditorWorkspace)
+  .workbenchGlassSelection {
+  position: absolute;
+  left: 0;
+  pointer-events: none;
+}
+
+:is(.workbenchShell, .assistCenter, .shopsRestored, .productEditorWorkspace)
+  .workbenchGlassSurface {
+  position: absolute;
+  inset: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Scale the surface independently so the slide keeps its measured position and width. */
+  :is(.workbenchShell, .assistCenter, .shopsRestored, .productEditorWorkspace)
+    .workbenchGlassSurface {
+    scale: 1;
+    transition: scale 210ms cubic-bezier(0.22, 0.8, 0.22, 1);
+  }
+
+  :is(.workbenchShell, .assistCenter, .shopsRestored, .productEditorWorkspace)
+    .workbenchGlassTrack:has(button:active)
+    .workbenchGlassSurface {
+    scale: 1.1 1.15;
+    transition-duration: 125ms;
+  }
+}
+
+:is(.workbenchShell, .assistCenter, .shopsRestored, .productEditorWorkspace) .workbenchGlassSurface,
+:is(.workbenchShell, .assistCenter, .shopsRestored, .productEditorWorkspace)
+  .workbenchGlassTrack:has(.workbenchGlassSelection[hidden])
+  button.active {
+  border: 1px solid #ffffffd9;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #fffffffa, #ffffffdc);
+  box-shadow: 0 1px 3px #20242a20;
+}
+
+.workbenchShell .top-pill,
+.workbenchShell .store-control-trigger {
+  background: var(--consoleSurface);
+  border-color: var(--consoleBorder);
+  box-shadow: var(--consoleShadowSoft);
+}
+
+.workbenchShell .workbenchTitlebar .topActions {
+  flex: none;
+  align-self: stretch;
+  padding-right: 0;
+}
+
+.workbenchShell .workbenchTitlebar .windowControls {
+  padding-left: 0;
+  border-color: var(--consoleBorder);
+}
+
+.workbenchShell .workbenchTitlebar .windowControls > button {
+  inline-size: 46px;
+  block-size: 100%;
+  padding: 0;
+}
+
+.workbenchShell .workbenchTitlebar .windowControls > button:focus-visible {
+  outline: 2px solid var(--consoleBlue);
+  outline-offset: -3px;
+}
+
+.workbenchShell .storeSidebar.myPlatform {
+  background: var(--workbenchSidebar);
+  box-shadow: inset -1px 0 var(--consoleBorder);
+}
+
+.workbenchShell .storeTabs button .storeTabLabel {
+  color: inherit;
+}
+
+.workbenchShell .storeTabCount {
+  color: var(--workbenchSecondaryText);
+  background: #e7e9ee;
+}
+
+.workbenchShell .storeTabs button.active .storeTabCount {
+  color: var(--consoleBlueDeep);
+  background: var(--consoleSurface);
+}
+
+.workbenchShell .storeSidebar .storeSidebarCard:hover {
+  background: #e9ebf0;
+}
+
+.workbenchShell .storeSidebar .storeSidebarCard.selected {
+  background: var(--consoleBlueSoft);
+  border-color: #d4e5fc;
+  border-left-color: var(--consoleBlue);
+}
+
+.workbenchShell .storeSidebar .sidebarFooter {
+  color: var(--workbenchSecondaryText);
+  background: var(--workbenchSidebar);
+  border-color: var(--consoleBorder);
+}
+
+.workbenchShell .sidebarFooter button {
+  color: var(--workbenchSecondaryText);
+}
+
+.workbenchShell .storeSidebar .storeListEmpty button {
+  color: var(--consoleBlueDeep);
+  background: var(--consoleSurface);
+  border: 1px solid var(--consoleBorder);
+  border-radius: 8px;
+  box-shadow: var(--consoleShadowSoft);
+}
+
+.workbenchShell .storeSidebar .storeListEmpty button:hover {
+  background: var(--consoleBlueSoft);
+}
+
+.workbenchShell .sidebarCollapse {
+  color: var(--workbenchSecondaryText);
+  background: #e9ebf0;
+}
+
+.workbenchShell .workbenchMain,
+.workbenchShell .storeHome .homeStageEmpty {
+  background: var(--workbenchCanvas);
+}
+
+.workbenchShell .storeHome .homeEmptyGlow {
+  background: none;
+}
+
+.workbenchShell .storeHome .homeEmptyHero {
+  box-sizing: border-box;
+  width: min(560px, 100%);
+  padding: clamp(24px, 5vw, 48px) clamp(16px, 4vw, 36px);
+  gap: 12px;
+  text-align: center;
+  background: var(--consoleSurface);
+  border: 1px solid var(--consoleBorderSoft);
+  border-radius: 20px;
+  box-shadow: var(--desktopCardShadow);
+}
+
+.workbenchShell .storeHome .homeEmptyHero h1,
+.workbenchShell .storeHome .home-action-card strong {
+  color: var(--consoleText);
+}
+
+.workbenchShell .storeHome .homeEmptyHero h1 {
+  text-wrap: balance;
+}
+
+.workbenchShell .storeHome .homeEmptyHero p,
+.workbenchShell .storeHome .home-action-card,
+.workbenchShell .storeHome .home-action-card > span:last-child {
+  color: var(--workbenchSecondaryText);
+}
+
+.workbenchShell .storeHome .homeAddStoreBtn,
+.workbenchShell .storeHome .homeAddStoreBtn.is-emphasis {
+  --home-lift-shadow: #0069d92e;
+  margin-top: 4px;
+  border-color: var(--consoleBlue);
+  border-radius: 10px;
+  background: var(--consoleBlue);
+  box-shadow: 0 2px 5px var(--home-lift-shadow);
+}
+
+.workbenchShell .storeHome .homeEmptyMain .homeAddStoreBtn:hover {
+  border-color: var(--consoleBlueDeep);
+  background: var(--consoleBlueDeep);
+}
+
+.workbenchShell .storeHome .home-action-card,
+.workbenchShell .storeHome .homePlatformPill {
+  background: var(--consoleSurface);
+  border-color: var(--consoleBorder);
+}
+
+.workbenchShell .storeHome .home-action-card {
+  box-shadow: var(--consoleShadowSoft);
+}
+
+.workbenchShell .storeHome .home-action-card .home-action-icon {
+  background: var(--consoleBlueSoft);
+}
+
+.workbenchShell .storeHome .homePlatformPill {
+  color: var(--workbenchSecondaryText);
+}
+
+.workbenchShell :is(.topNavigation, .storeTabs, .storeListEmpty) button:focus-visible,
+.workbenchShell .storeHome .homeAddStoreBtn:focus-visible {
+  outline: 2px solid var(--consoleBlue);
+  outline-offset: 2px;
+}

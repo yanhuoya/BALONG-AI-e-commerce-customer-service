@@ -1,0 +1,826 @@
+.assistCenter {
+  width: 100%;
+  max-width: 300px;
+  height: 100dvh;
+  min-height: 420px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--colorSettingsCanvas);
+  color: var(--desktopText);
+  font-family: var(--desktopFont);
+  font-size: 14px;
+  outline: 0;
+}
+.assistCenter * {
+  box-sizing: border-box;
+}
+.assistCenter button,
+.assistCenter select,
+.assistCenter textarea,
+.assistCenter input {
+  font: inherit;
+}
+.assistCenter button {
+  border: 0;
+  border-radius: 7px;
+  background: #ffffffa8;
+  color: #52657b;
+  cursor: pointer;
+}
+.assistCenter button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.assistCenter button:not(:disabled):hover:where(:not(.assistTabs button)) {
+  background: #fff;
+  color: #3185ed;
+}
+.assistCenter button:focus-visible,
+.assistCenter textarea:focus-visible,
+.assistCenter select:focus-visible {
+  outline: 2px solid var(--desktopAccent);
+  outline-offset: 1px;
+}
+.assistCenter button svg {
+  width: 14px;
+  height: 14px;
+}
+.assistTitlebar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 3px 7px 3px 10px;
+  flex: none;
+  border-bottom: 1px solid var(--colorSettingsBorder);
+  background: var(--colorSurface);
+}
+.assistWindowTitlebar {
+  -webkit-app-region: drag;
+}
+.assistBrand {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  min-width: 0;
+  gap: 5px;
+  white-space: nowrap;
+}
+.assistBrand .alertTicketIcon {
+  width: 15px;
+  height: 15px;
+  color: var(--desktopMuted);
+  flex: none;
+}
+.assistBrand b {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 15px;
+}
+.assistWindowActions {
+  display: flex;
+  align-items: center;
+  gap: 1px;
+  -webkit-app-region: no-drag;
+}
+.assistCenter .assistWindowActions button {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border-radius: 999px;
+  color: var(--desktopMuted);
+  background: transparent;
+}
+.assistCenter .assistWindowActions button:hover {
+  background: var(--desktopSegment);
+  color: var(--desktopText);
+}
+.assistCenter .assistWindowActions button.active {
+  background: var(--desktopAccentTint);
+  color: var(--desktopAccentStrong);
+}
+.assistCenter .assistWindowActions button:nth-last-child(2) {
+  margin-inline-start: 3px;
+}
+.assistCenter .assistWindowActions button:last-child:hover {
+  background: #fce8eb;
+  color: #a92d3a;
+}
+.assistTabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 3px;
+  flex: none;
+  margin: 7px 8px 5px;
+  padding: 3px;
+}
+.assistCenter .assistTabs button {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 28px;
+  padding: 0 3px;
+  background: transparent;
+  white-space: nowrap;
+  font-size: 13px;
+  font-weight: 600;
+}
+.assistTabs small {
+  min-width: 18px;
+  padding: 1px 4px;
+  border-radius: 999px;
+  background: #20232a0a;
+  color: var(--desktopMuted);
+  font-size: 11px;
+  line-height: 14px;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+.assistTabs button.active small {
+  background: var(--desktopAccentTint);
+  color: var(--desktopAccentStrong);
+}
+.assistReplyStatus small {
+  color: #526c88;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.assistReplyStatus button[aria-pressed='true'] small {
+  color: #2d6cb4;
+}
+.assistHandoffBar {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex: none;
+  min-height: 31px;
+  padding: 2px 8px;
+  border-block-end: 1px solid var(--colorSettingsBorder);
+  background: var(--colorSettingsCanvas);
+}
+.assistReplyStatus {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  min-width: 0;
+  flex: none;
+}
+.assistCenter .assistReplyStatus button {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  height: 23px;
+  padding: 0 5px;
+  border-radius: 5px;
+  background: transparent;
+  color: #506984;
+  white-space: nowrap;
+  font-size: 13px;
+}
+.assistCenter .assistReplyStatus button[aria-pressed='true'] {
+  background: #deedff;
+  color: #225788;
+  font-weight: 650;
+}
+.assistHandoffBar .assistShopFilter {
+  flex: 0 1 112px;
+  margin-inline-start: auto;
+}
+.assistHandoffBar .assistShopFilter .el-select__wrapper {
+  min-height: 23px;
+  padding-inline: 5px;
+  font-size: 13px;
+}
+.assistCenter .assistClearReplies {
+  display: grid;
+  place-items: center;
+  width: 23px;
+  height: 23px;
+  flex: none;
+  padding: 0;
+  border-radius: 5px;
+  color: #61748b;
+  background: transparent;
+}
+.assistPreviewNotice {
+  margin: 0 10px 5px;
+  color: #91a0b1;
+  font-size: 12px;
+}
+.assistStoreFilter {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 10px 5px;
+  font-size: 12px;
+  color: #91a0b1;
+  min-height: 23px;
+  flex-shrink: 0;
+}
+.assistStoreFilter select {
+  min-width: 0;
+  max-width: 170px;
+  flex: 1;
+  border: 0;
+  background: transparent;
+  color: #687f96;
+}
+.assistStoreFilter span {
+  margin-left: auto;
+  white-space: nowrap;
+}
+.assistToolbar {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  margin: 0 9px 7px;
+  min-height: 28px;
+  flex-shrink: 0;
+  color: var(--desktopMuted);
+}
+.assistToolbar > button {
+  min-height: 26px;
+  padding: 4px 7px;
+  border-radius: 999px;
+  white-space: nowrap;
+  font-size: 12px;
+  background: var(--colorSurface);
+  box-shadow: inset 0 0 0 1px var(--desktopLine);
+}
+.assistToolbar .assistShopFilter .el-select__wrapper {
+  min-height: 27px;
+  border-radius: 999px;
+}
+.assistToolbar button.active {
+  background: #fff;
+  font-weight: 650;
+  color: #273e54;
+}
+.assistToolbar small {
+  font-size: 12px;
+}
+.assistSpacer {
+  flex: 1;
+}
+.assistToolbar button:last-child {
+  padding-left: 5px;
+  padding-right: 5px;
+}
+.assistFeed {
+  flex: 1;
+  min-height: 90px;
+  overflow: auto;
+  padding: 0 9px 7px;
+  scrollbar-width: thin;
+  scrollbar-color: #c8cdd5 transparent;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.assistConversation {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 53px;
+  width: 100%;
+  padding: 6px;
+  background: #ffffffc4 !important;
+  border-radius: 8px !important;
+  text-align: left;
+  position: relative;
+}
+.assistConversation.selected {
+  box-shadow: inset 2px 0 #378df3;
+  background: #fff !important;
+}
+.assistConversation > img,
+.assistPlatformFallback {
+  width: 27px;
+  height: 27px;
+  border-radius: 6px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+.assistPlatformFallback {
+  display: grid;
+  place-items: center;
+  background: #e3effc;
+  color: #6095cc;
+}
+.assistConversationMain {
+  min-width: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.assistConversationTop {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+}
+.assistConversationTop > b {
+  min-width: 0;
+  max-width: 84px;
+  font-size: 14px;
+  color: #24384d;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.assistShop {
+  min-width: 0;
+  flex: 1;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: 12px;
+  color: #63768c;
+}
+.assistState {
+  flex: none;
+  font-size: 12px;
+  padding: 1px 5px;
+  border-radius: 6px;
+  background: #e4f3df;
+  color: #376e28;
+}
+.assistState.warning {
+  background: #fff0d9;
+  color: #bc812c;
+}
+.assistPreview {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 14px;
+  color: #465b72;
+  line-height: 19px;
+}
+.assistConversationSide {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 3px;
+  font-size: 12px;
+  flex: none;
+  color: #63768c;
+  white-space: nowrap;
+}
+.assistCheck {
+  color: #74b35b;
+  font-size: 14px;
+}
+.assistEmpty {
+  flex: 1;
+  min-height: 180px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 15px 20px;
+}
+.assistEmptyCard {
+  width: 100%;
+  padding: 18px 12px 16px;
+  border-radius: 15px;
+  background: var(--colorSurface);
+  border: 1px solid var(--colorSettingsBorder);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  box-shadow: 0 4px 12px #8ba6bb05;
+}
+.assistEmptyIcon {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  margin-bottom: 12px;
+  border-radius: 12px;
+  background: #fff4df;
+  color: #eeb355;
+  border: 1px solid #f5e9d4;
+}
+.assistEmptyIcon.soft {
+  background: #eaf4ff;
+  color: #7daff2;
+  border-color: #d9e9fc;
+}
+.assistEmptyIcon svg {
+  width: 22px;
+  height: 22px;
+}
+.assistEmptyCard strong {
+  font-size: 15px;
+  font-weight: 650;
+  color: #273b4f;
+}
+.assistEmptyCard p {
+  font-size: 13px;
+  color: #97a6b6;
+  margin: 6px 0 0;
+  line-height: 1.7;
+}
+.assistEmptyCard button {
+  margin-top: 12px;
+  padding: 6px 10px;
+  color: #3789ed;
+  background: #fff;
+}
+.assistCurrent {
+  flex-shrink: 0;
+  margin: 6px 10px 10px;
+  font-size: 13px;
+  max-height: 38%;
+  overflow: auto;
+}
+.assistCurrentHeading {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+  color: #899bb0;
+  margin-bottom: 5px;
+}
+.assistCurrentHeading b {
+  max-width: 65px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: #4d6580;
+}
+.assistCurrentHeading > span {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.assistCurrentHeading button {
+  font-size: 12px;
+  padding: 3px;
+  color: #4d91e4;
+  white-space: nowrap;
+}
+.assistCurrentMessage {
+  display: flex;
+  align-items: start;
+  gap: 4px;
+  padding: 5px 6px;
+  line-height: 20px;
+  border: 1px solid #cde1fa;
+  background: #ffffffb3;
+  overflow-wrap: anywhere;
+}
+.assistCurrentMessage:nth-child(2) {
+  border-radius: 7px 7px 0 0;
+}
+.assistCurrentMessage:nth-child(3) {
+  border-radius: 0 0 7px 7px;
+  border-top: 0;
+}
+.assistCurrentMessage > span {
+  flex: none;
+  color: #8f9fb3;
+}
+.assistCurrentMessage button {
+  margin-left: auto;
+  padding: 2px 5px;
+  background: #368df2;
+  color: #fff;
+  white-space: nowrap;
+}
+.assistCurrent details {
+  margin-top: 4px;
+  color: #8699ae;
+  font-size: 12px;
+}
+.assistCurrent summary {
+  cursor: pointer;
+}
+.assistMessageHistory {
+  max-height: 130px;
+  overflow: auto;
+  background: #ffffff9c;
+  padding: 4px 6px;
+  border-radius: 6px;
+  color: #61788e;
+}
+.assistMessageHistory p {
+  margin: 4px 0;
+  overflow-wrap: anywhere;
+}
+.assistMessageHistory b {
+  margin-right: 5px;
+  color: #4d7197;
+}
+.assistComposer {
+  flex: none;
+  padding: 8px 10px 9px;
+  border-top: 1px solid var(--colorSettingsBorder);
+  background: var(--colorSurface);
+}
+.assistComposerInput {
+  display: flex;
+  align-items: stretch;
+  gap: 5px;
+}
+.assistComposer textarea {
+  flex: 1;
+  min-width: 0;
+  height: 35px;
+  resize: none;
+  border: 1px solid #e7eff9;
+  background: #ffffff9e;
+  color: #314c68;
+  border-radius: 7px;
+  padding: 7px 5px;
+  line-height: 20px;
+  font-size: 14px;
+}
+.assistComposer textarea::placeholder {
+  color: #a4afbd;
+}
+.assistCenter .assistPrimary {
+  background: #368df3;
+  color: #fff;
+  padding: 7px 11px;
+  font-weight: 600;
+}
+.assistCenter .assistPrimary:disabled {
+  background: #9ac4fa;
+  opacity: 0.8;
+}
+.assistTicketModes {
+  display: flex;
+  flex-shrink: 0;
+  margin: 0 10px 8px;
+  border: 1px solid #deebf8;
+  border-radius: 8px;
+  padding: 2px;
+  background: #ffffff7d;
+}
+.assistTicketModes button {
+  flex: 1;
+  padding: 7px 3px;
+  background: transparent;
+  color: #8a9fb5;
+}
+.assistTicketModes button.active {
+  background: #fff;
+  color: #408fec;
+  font-weight: 600;
+}
+.assistWorkorder {
+  flex-shrink: 0;
+  text-align: left;
+  padding: 9px 8px;
+  width: 100%;
+  background: #ffffffc9 !important;
+}
+.assistWorkorder b {
+  font-size: 14px;
+  color: #3b5875;
+}
+.assistWorkorder p {
+  font-size: 13px;
+  line-height: 17px;
+  margin: 5px 0;
+  overflow-wrap: anywhere;
+}
+.assistWorkorder small {
+  font-size: 12px;
+  color: #90a1b4;
+}
+.assistSyncStore {
+  padding: 9px 10px;
+  border-radius: 13px;
+  background: var(--colorSurface);
+  border: 1px solid var(--desktopLineSoft);
+  box-shadow: var(--desktopControlShadow);
+  font-size: 13px;
+  flex-shrink: 0;
+}
+.assistSyncStore > p:last-child {
+  margin-bottom: 0;
+}
+.assistSyncStore header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  justify-content: space-between;
+}
+.assistSyncStore header b {
+  min-width: 0;
+  font-weight: 650;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.assistSyncStore header button {
+  min-height: 24px;
+  padding: 3px 8px;
+  flex-shrink: 0;
+  border-radius: 999px;
+  background: var(--desktopToolbar);
+  color: var(--desktopAccentStrong);
+  font-size: 12px;
+}
+.assistSyncStatus {
+  line-height: 1.6;
+  color: var(--desktopMuted);
+  margin: 6px 0;
+}
+.assistSyncStatus.error,
+.assistSyncStatus.stale {
+  color: #885522;
+}
+.assistSyncStatus.success {
+  color: #346747;
+}
+.assistSyncStore > small {
+  font-size: 12px;
+  color: var(--desktopMuted);
+}
+.assistPlatformItem {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  gap: 5px;
+  padding: 7px;
+  margin-top: 7px;
+  width: 100%;
+  background: #fff !important;
+  font-size: 13px;
+}
+.assistPlatformItem small {
+  font-size: 12px;
+  color: #8da1b4;
+}
+.assistPlatformOpen {
+  color: #408fea;
+  font-size: 12px;
+}
+.assistFeedback {
+  flex-shrink: 0;
+  margin: 0 10px 6px;
+  padding: 5px 7px;
+  border-radius: 6px;
+  font-size: 12px;
+  line-height: 16px;
+  color: #67966d;
+  background: #f3fbf0;
+  overflow-wrap: anywhere;
+  max-height: 96px;
+  overflow: auto;
+}
+.assistFeedback.error {
+  color: #bc6c55;
+  background: #fff5ef;
+}
+.el-dialog.assistModal {
+  max-width: 420px;
+  margin: auto;
+  border-radius: 12px;
+  padding: 16px;
+  color: #334e68;
+  font-family: var(--desktopFont);
+}
+.assistModal .el-dialog__title {
+  font-size: 15px;
+  font-weight: 650;
+}
+.assistModal .el-dialog__header {
+  padding-bottom: 12px;
+}
+.assistModal .el-dialog__body {
+  font-size: 13px;
+  line-height: 1.7;
+  max-height: 70dvh;
+  overflow: auto;
+}
+.assistModal .el-dialog__footer {
+  padding-top: 12px;
+}
+.assistModal .el-button {
+  font-size: 13px;
+  height: 30px;
+  border-radius: 7px;
+}
+.assistSettings {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.assistSettings label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.assistSettings textarea,
+.assistSettings select {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid #d9e6f5;
+  border-radius: 6px;
+  padding: 6px;
+  color: #3a5672;
+  background: #fff;
+  font: inherit;
+}
+.assistSettings .assistVolume {
+  flex-wrap: nowrap;
+}
+.assistVolume input {
+  flex: 1;
+  min-width: 0;
+  cursor: pointer;
+}
+.assistVolume output {
+  min-width: 4ch;
+  text-align: right;
+}
+.assistAlertRow {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.assistAlertRow select {
+  flex: 1;
+  width: auto;
+}
+.assistAlertRow button {
+  margin-left: auto;
+}
+
+.assistSettings button {
+  padding: 6px;
+  border: 1px solid #dce9f7;
+  border-radius: 6px;
+  color: #438ee5;
+  background: #f7fbff;
+  cursor: pointer;
+}
+.assistSettings small {
+  color: #92a1b2;
+  font-size: 12px;
+}
+.assistSettings p {
+  margin: 0;
+}
+.assistDialogError {
+  padding: 6px 8px;
+  border-radius: 6px;
+  background: #fff4ee;
+  color: #bc6c55;
+  overflow-wrap: anywhere;
+}
+@media (max-height: 600px) {
+  .assistCurrent {
+    max-height: 28%;
+    margin-bottom: 5px;
+  }
+  .assistFeed {
+    min-height: 65px;
+  }
+  .assistEmpty {
+    min-height: 130px;
+    padding: 8px 20px;
+  }
+  .assistEmptyCard {
+    padding: 12px;
+  }
+  .assistEmptyIcon {
+    margin-bottom: 6px;
+    width: 30px;
+    height: 30px;
+  }
+  .assistComposer {
+    padding-top: 5px;
+  }
+}
+.assistRow {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+.assistRow .assistConversation {
+  flex: 1;
+  min-width: 0;
+}
+.assistCenter .assistResume {
+  flex: none;
+  white-space: nowrap;
+  color: #2469ba;
+  font-size: 13px;
+}

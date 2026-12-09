@@ -1,0 +1,89 @@
+{
+  "appId": "top.balong.ai",
+  "productName": "巴龙AI电商客服",
+  "executableName": "BalongAI",
+  "asar": true,
+  "extraMetadata": {
+    "main": "dist-electron/main.cjs"
+  },
+  "npmRebuild": false,
+  "extraResources": [
+    {
+      "from": "scripts/migrateLocalProfile.mjs",
+      "to": "profile-migration/migrateLocalProfile.mjs"
+    },
+    {
+      "from": ".local/build/dist-electron/balong-mcp.cjs",
+      "to": "ai-interface/balong-mcp.cjs"
+    },
+    {
+      "from": ".local/build/dist-electron/balong-cli.cjs",
+      "to": "ai-interface/balong-cli.cjs"
+    },
+    {
+      "from": "node_modules/@modelcontextprotocol/server/LICENSE",
+      "to": "ai-interface/licenses/mcp-server-LICENSE"
+    },
+    {
+      "from": "node_modules/@modelcontextprotocol/core/LICENSE",
+      "to": "ai-interface/licenses/mcp-core-LICENSE"
+    }
+  ],
+  "directories": {
+    "output": ".local/release"
+  },
+  "files": [
+    {
+      "from": ".local/build/dist",
+      "to": "dist",
+      "filter": ["**/*", "!**/*.map"]
+    },
+    {
+      "from": ".local/build/dist-electron",
+      "to": "dist-electron",
+      "filter": ["main.cjs", "preload.cjs"]
+    },
+    "vendor/balong-runtime/electron/**/*",
+    "vendor/balong-runtime/shared/**/*",
+    "vendor/balong-runtime/desk-v1/src/**/*",
+    "vendor/balong-runtime/desk-v1/package.json",
+    "vendor/balong-runtime/package.json",
+    "vendor/balong-runtime/PROVENANCE.md",
+    "vendor/balong-runtime/source-files.json",
+    "vendor/balong-runtime/LICENSE*",
+    "vendor/balong-runtime/LICENSING.md",
+    "vendor/balong-runtime/*NOTICES*",
+    "vendor/xianyu-bridge/bridge.js",
+    "vendor/xianyu-bridge/PROVENANCE.md",
+    "vendor/xianyu-bridge/LICENSE",
+    "package.json",
+    "README.md",
+    "LICENSE",
+    "NOTICE",
+    "docs/legal/LICENSE_SCOPE.md",
+    "docs/legal/LICENSING.md",
+    "docs/legal/COMMERCIAL_LICENSE.md",
+    "docs/legal/THIRD_PARTY_NOTICES.md",
+    "docs/打包指南.md",
+    "!**/*.map"
+  ],
+  "win": {
+    "target": ["nsis", "zip"],
+    "signExecutable": false,
+    "icon": "src/UI/public/balong.ico"
+  },
+  "nsis": {
+    "guid": "dca54e42-c306-5da7-95c8-89fbe1ec9d6a",
+    "oneClick": false,
+    "perMachine": false,
+    "allowToChangeInstallationDirectory": true,
+    "createDesktopShortcut": true,
+    "deleteAppDataOnUninstall": false,
+    "include": "config/uninstallData.nsh",
+    "artifactName": "BalongAI-Setup-${version}-win-${arch}.${ext}",
+    "installerIcon": "src/UI/public/balong.ico",
+    "uninstallerIcon": "src/UI/public/balong.ico",
+    "installerHeaderIcon": "src/UI/public/balong.ico"
+  },
+  "artifactName": "BalongAI-${version}-win-${arch}.${ext}"
+}
