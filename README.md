@@ -8,7 +8,7 @@
 
 基于 Electron + Vue 3 的电商客服工作台：在一个客户端里登录多家店铺后台，维护商品与问答知识，按店铺知识生成候选回复，逐条确认后发送，并把对话记录、质检、工单与接待分析留档。
 
-**简体中文** · [文档仓库](https://github.com/yanhuoya/BALONG-AI-e-commerce-customer-service-doc) · [正式发布](https://github.com/yanhuoya/BALONG-AI-e-commerce-customer-service/releases) · [问题反馈](https://github.com/yanhuoya/BALONG-AI-e-commerce-customer-service/issues)
+**简体中文** · [正式发布](https://github.com/yanhuoya/BALONG-AI-e-commerce-customer-service/releases) · [问题反馈](https://github.com/yanhuoya/BALONG-AI-e-commerce-customer-service/issues)
 
 [![Windows build](https://github.com/yanhuoya/BALONG-AI-e-commerce-customer-service/actions/workflows/balong-ai-desktop.yml/badge.svg?branch=main)](https://github.com/yanhuoya/BALONG-AI-e-commerce-customer-service/actions/workflows/balong-ai-desktop.yml)
 ![Windows x64](https://img.shields.io/badge/Windows-x64-0078D4)
@@ -79,7 +79,7 @@
 
 关于回复流程：一位买家的回复等待审核时，其他买家仍可继续定位与生成；同一买家保持独占。进店欢迎文字与首次 AI 正文合并批准，欢迎延迟默认 1～3 秒随机，可按店铺配置 1～3600 整数秒。
 
-MCP 与 CLI 说明见 [AI 调用接口](https://github.com/yanhuoya/BALONG-AI-e-commerce-customer-service-doc/blob/main/docs/AI接口.md)，配置工具不返回模型密钥，也不提供开启 AI 或给买家发送消息的操作。
+MCP 与 CLI 通过随包的 `balong-mcp` 与 `balong-cli` 提供，实现在 `electron/agent/`；配置工具不返回模型密钥，也不提供开启 AI 或给买家发送消息的操作。
 
 ## 平台支持
 
@@ -91,7 +91,7 @@ MCP 与 CLI 说明见 [AI 调用接口](https://github.com/yanhuoya/BALONG-AI-e-
 | 淘宝千牛、京东京麦消息接入                       | 私有接入组件维护在私有依赖仓库，本仓库不包含实现；公开替代为 BCP/1 回环协议 + CDP + 页面 hook。                        |
 | 本机模拟店铺                                     | 在本机模拟店铺、客服台与顾客页验证消息、模型请求与发送确认流程，不连接真实平台，也不代表平台已送达。                  |
 
-支持范围以各平台实际登录状态与 [平台接入状态](https://github.com/yanhuoya/BALONG-AI-e-commerce-customer-service-doc/blob/main/docs/平台接入状态.md) 为准；平台改版会带来适配滞后，遇到异常请附日志提 Issue。闲鱼已知行为：正常重启后先打开该店工作台等消息列表出现，再切回知识库，新消息才会入档。
+支持范围以各平台实际登录状态为准；平台改版会带来适配滞后，遇到异常请附日志提 Issue。闲鱼已知行为：正常重启后先打开该店工作台等消息列表出现，再切回知识库，新消息才会入档。
 
 ## 快速使用
 
@@ -130,7 +130,7 @@ npm.cmd start
 | `npm run migrate:local`     | 把旧的 `dist/`、`release/` 等目录归档到 `.local/`      |
 | `npm run ai`                | 调用随包的 `balong-cli`                               |
 
-开发约定：业务代码只走 `src/modules` 与 `src/shared` 的公开出口，跨层引用由 `scripts/checkBoundaries.mjs` 把关；主进程不持有界面类型，IPC 契约集中在 `electron/ipc.ts` 与 `src/shared/contracts`；改产物路径、契约或 vendor 内容时同步更新清单，否则 `check:vendor` / `check:contracts` 会失败。目录与模块说明见文档仓库 [项目目录结构](https://github.com/yanhuoya/BALONG-AI-e-commerce-customer-service-doc/blob/main/docs/项目目录结构.md)。
+开发约定：业务代码只走 `src/modules` 与 `src/shared` 的公开出口，跨层引用由 `scripts/checkBoundaries.mjs` 把关；主进程不持有界面类型，IPC 契约集中在 `electron/ipc.ts` 与 `src/shared/contracts`；改产物路径、契约或 vendor 内容时同步更新清单，否则 `check:vendor` / `check:contracts` 会失败。
 
 ### 打包与发版
 
@@ -173,9 +173,7 @@ npm.cmd start
 
 原创代码与文档的授权范围采用 [Apache-2.0](LICENSE)，根目录 `NOTICE` 记录各部分版权与第三方边界；客户端随附的 `vendor/balong-runtime/` 同样采用 Apache-2.0，`vendor/xianyu-bridge/` 按同目录 LICENSE 提供且 `bridge.js` 字节未改动。第三方依赖与素材保留各自权利；平台名称、图标、商标与界面素材不因本仓库的软件许可而获得授权。
 
-许可范围、第三方声明与企业合作说明见文档仓库：
-
-[许可范围](https://github.com/yanhuoya/BALONG-AI-e-commerce-customer-service-doc/blob/main/docs/legal/LICENSE_SCOPE.md) · [第三方声明](https://github.com/yanhuoya/BALONG-AI-e-commerce-customer-service-doc/blob/main/docs/legal/THIRD_PARTY_NOTICES.md) · [企业合作](https://github.com/yanhuoya/BALONG-AI-e-commerce-customer-service-doc/blob/main/docs/legal/COMMERCIAL_LICENSE.md)
+许可范围以根目录 `LICENSE` 与 `NOTICE` 为准；`vendor/` 下各组件的来源与许可看该目录内的 `PROVENANCE.md`、`LICENSE` 与 `NOTICE`。企业合作、再分发与私有化部署请联系维护者。
 
 BY 巴龙
 
