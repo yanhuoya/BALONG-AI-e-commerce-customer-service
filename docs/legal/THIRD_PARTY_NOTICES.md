@@ -196,7 +196,6 @@
 | --- | --- | --- | ---: |
 | `src/UI/images/workbenchPlatformDewu.png` | 得物 | PNG | 6 KB |
 | `src/UI/images/workbenchPlatformDoudian.png` | 抖店 | PNG | 59 KB |
-| `src/UI/images/workbenchPlatformJd.png` | 京东 | PNG | 202 KB |
 | `src/UI/images/workbenchPlatformJingmai.png` | 京麦 | PNG | 18 KB |
 | `src/UI/images/workbenchPlatformKuaishou.png` | 快手 | PNG | 36 KB |
 | `src/UI/images/workbenchPlatformPdd.png` | 拼多多 | PNG | 54 KB |
@@ -209,7 +208,7 @@
 
 ## 6. 素材与字体
 
-项目自制素材（8 个）：`alertTicketMark.png`、`assistSoundIcon.png`、`balong-logo.png`、`homeAddIcon.svg`、`homeAssistIcon.svg`、`homeBackgroundGlowSide.svg`、`homeBackgroundGlowWide.svg`、`homeStoreIcon.svg`。这些素材随代码许可提供，但不构成对第三方复用的授权。
+项目自制素材（7 个）：`alertTicketMark.png`、`balong-logo.png`、`homeAddIcon.svg`、`homeAssistIcon.svg`、`homeBackgroundGlowSide.svg`、`homeBackgroundGlowWide.svg`、`homeStoreIcon.svg`。这些素材随代码许可提供，但不构成对第三方复用的授权。
 
 仓库不含平台客户端界面截图：二次开发的引导与说明改用文字步骤或本项目界面自截，避免把第三方软件界面、系统界面与他人品牌一并分发。
 
