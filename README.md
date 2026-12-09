@@ -95,7 +95,7 @@ MCP 与 CLI 通过随包的 `balong-mcp` 与 `balong-cli` 提供，实现在 `el
 
 ## 快速使用
 
-Windows x64 安装包与 ZIP 便携版以[正式发布页](https://github.com/yanhuoya/BALONG-AI-e-commerce-customer-service/releases)为准，命名为 `BalongAI-Setup-<版本>-win-x64.exe` 与 `BalongAI-<版本>-win-x64.zip`。安装包未做代码签名，SmartScreen 提示时选择「仍要运行」；托管服务端不随安装包分发，也不自动部署。
+Windows x64 安装包与 ZIP 便携版以[正式发布页](https://github.com/yanhuoya/BALONG-AI-e-commerce-customer-service/releases)为准，命名为 `BalongAI-Setup-<版本>-win-x64.exe` 与 `BalongAI-<版本>-win-x64.zip`，并用同次发布的 `SHA256SUMS.txt` 校验哈希。安装包未做代码签名，SmartScreen 提示时选择「仍要运行」；托管服务端不随安装包分发，也不自动部署。
 
 ### 从源码运行
 
