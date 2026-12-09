@@ -4,8 +4,10 @@
 
 当前版本 `1.0.468` · Windows x64 桌面应用 · Electron + Vue 3 + TypeScript
 
-- 仓库：<https://github.com/yanhuoya/BALONG-AI-e-commerce-customer-service>
+- 本仓库：<https://github.com/yanhuoya/BALONG-AI-e-commerce-customer-service>
 - 服务端（独立仓库）：<https://github.com/yanhuoya/Balong-AI-Ecom-Support-Server>
+- 文档与契约：<https://github.com/yanhuoya/BALONG-AI-e-commerce-customer-service-doc>
+- 私有接入组件：<https://github.com/yanhuoya/Balong-AI-Ecom-Support-Private-Deps>
 - 使用教程：<https://github.com/yanhuoya/BALONG-AI-e-commerce-customer-service#快速使用>
 
 ---
@@ -172,6 +174,8 @@ npm install
 - 平台名称、图标、商标与界面素材不因本仓库的软件许可而获得授权。
 
 商业授权、再分发与私有化部署请联系维护者：<https://github.com/yanhuoya/BALONG-AI-e-commerce-customer-service/issues>
+
+完整的许可矩阵（哪些材料在 Apache-2.0 范围内、哪些例外）、第三方权利说明与合作框架，见文档仓库 [docs/legal/](https://github.com/yanhuoya/BALONG-AI-e-commerce-customer-service-doc/tree/main/docs/legal)。
 
 ## 反馈
 
