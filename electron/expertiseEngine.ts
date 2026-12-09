@@ -1,5 +1,7 @@
 import { QuestionHandling } from './questionHandling'
 import { currentCustomerNotice } from './currentCustomerNotice'
+import { replyContextFromReply } from './replyContextFrame'
+import { freshReplyContextValue } from '../src/shared/contracts/replyContext'
 import { randomUUID } from 'node:crypto'
 import path from 'node:path'
 import { tmpdir } from 'node:os'
@@ -610,7 +612,17 @@ export function buildExpertiseEngine(options: {
       const thread = z
         .array(z.object({ from: z.string(), content: z.string() }))
         .parse(input.thread)
+      // 触发本次回复的买家消息是判定"买家在问哪个商品"的第一依据，但它来自平台页面，
+      // 只有新鲜时才可作为依据；过期或缺失时退回 thread 里最新的买家消息。
+      // 口径见 docs/回复上下文协议.md：本阶段只建立协议与组装层，不改变取不到值时的行为。
+      const contextAt = Date.now()
+      const replyContext = replyContextFromReply({
+        reviewContext: input.reviewContext,
+        goodsTitle: input.goodsTitle,
+        now: contextAt,
+      })
       const query =
+        freshReplyContextValue(replyContext, 'buyerMessage', contextAt) ??
         currentCustomerNotice(input.reviewContext) ??
         thread
           .slice()
