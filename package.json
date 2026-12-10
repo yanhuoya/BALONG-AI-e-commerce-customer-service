@@ -14,6 +14,7 @@
     "dev": "vite",
     "build:desktop": "node scripts/buildElectron.mjs",
     "ai": "node .local/build/dist-electron/balong-cli.cjs",
+    "codex": "codex",
     "pack:win": "npm run build && electron-builder --config config/electronBuilder.json --win --dir --x64 --publish never",
     "dist:win": "npm run build && electron-builder --config config/electronBuilder.json --win nsis zip --x64 --publish never",
     "electron:dev": "node scripts/startSourceDev.mjs",
@@ -58,6 +59,7 @@
   "devDependencies": {
     "@eslint/js": "9.17.0",
     "@modelcontextprotocol/client": "2.4.0",
+    "@openai/codex": "0.150.1",
     "@types/node": "22.10.5",
     "@types/qrcode": "1.5.6",
     "@vitejs/plugin-vue": "5.2.4",
