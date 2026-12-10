@@ -20,3 +20,5 @@
 # 法律原文与打包指南随许可证交付，保持与文档仓库逐字节一致，不参与格式化。
 ../docs
 ../src/generated
+# Shell 钩子没有扩展名，prettier 无法推断解析器。
+../scripts/git-hooks/pre-commit

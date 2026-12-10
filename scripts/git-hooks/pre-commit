@@ -1,0 +1,3 @@
+#!/bin/sh
+# 提交身份统一为 BaLong；校验逻辑在 scripts/checkCommitIdentity.mjs。
+exec node "$(git rev-parse --show-toplevel)/scripts/checkCommitIdentity.mjs"

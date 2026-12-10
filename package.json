@@ -7,6 +7,9 @@
   "prettier": "./config/prettier.json",
   "scripts": {
     "migrate:local": "node scripts/localOutputs.mjs",
+    "prepare": "node scripts/installGitHooks.mjs",
+    "hooks:install": "node scripts/installGitHooks.mjs",
+    "check:identity": "node scripts/checkCommitIdentity.mjs",
     "prebuild": "node scripts/localOutputs.mjs --warn && node scripts/collectLicenses.mjs",
     "preelectron:dev": "node scripts/localOutputs.mjs --warn && node scripts/collectLicenses.mjs",
     "pretypecheck": "node scripts/collectLicenses.mjs",

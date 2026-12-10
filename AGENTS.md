@@ -46,7 +46,8 @@ npm run codex          # 在本仓库启动 Codex CLI
 
 ## 提交
 
-- 提交者身份用 `BaLong <133106809+yanhuoya@users.noreply.github.com>`（本仓库已配置），不要写入个人邮箱或真实姓名。
+- 提交身份统一为 `BaLong <133106809+yanhuoya@users.noreply.github.com>`，由 `scripts/git-hooks/pre-commit` 校验 author/committer 的姓名与邮箱，不一致时提示修正。
+- 钩子随 `npm install`（`prepare`）自动安装到 `core.hooksPath`；手动安装用 `npm run hooks:install`。装完可用 `npm run check:identity` 查看当前身份。
 - 提交信息用 `type(scope): 中文概述`，与现有历史一致（如 `fix(reply): 修正候选回复上下文丢失`）。
 - 不要提交 `.local/` 下的任何产物、日志、截图。
 
