@@ -48,17 +48,17 @@
 
 以下截图取自当前源码版的 Windows 客户端（2560×1368 窗口）。数据全部来自本机模拟店铺的**测试店铺与测试商品**：3 家测试店铺、每家 2 件手写测试商品、模拟顾客会话，不含任何真实店铺或买家信息。
 
-| 店铺与商品                                                           | 接待分析                                                            |
-| -------------------------------------------------------------------- | ------------------------------------------------------------------- |
-| ![店铺与商品](src/UI/images/productScreenshots/storeManagement.webp) | ![接待分析](src/UI/images/productScreenshots/serviceAnalytics.webp) |
+| 店铺与商品                                           | 接待分析                                            |
+| ---------------------------------------------------- | --------------------------------------------------- |
+| ![店铺与商品](docs/screenshots/storeManagement.webp) | ![接待分析](docs/screenshots/serviceAnalytics.webp) |
 
-| 知识库                                                            | 对话记录                                                               |
-| ----------------------------------------------------------------- | ---------------------------------------------------------------------- |
-| ![知识库](src/UI/images/productScreenshots/knowledgeLibrary.webp) | ![对话记录](src/UI/images/productScreenshots/conversationRecords.webp) |
+| 知识库                                            | 对话记录                                               |
+| ------------------------------------------------- | ------------------------------------------------------ |
+| ![知识库](docs/screenshots/knowledgeLibrary.webp) | ![对话记录](docs/screenshots/conversationRecords.webp) |
 
-| AI 训练场                                                      | 本机模拟店铺                                                    |
-| -------------------------------------------------------------- | --------------------------------------------------------------- |
-| ![AI 训练场](src/UI/images/productScreenshots/aiTraining.webp) | ![模拟客服台](src/UI/images/productScreenshots/simConsole.webp) |
+| AI 训练场                                      | 本机模拟店铺                                    |
+| ---------------------------------------------- | ----------------------------------------------- |
+| ![AI 训练场](docs/screenshots/aiTraining.webp) | ![模拟客服台](docs/screenshots/simConsole.webp) |
 
 ## 主要功能
 
